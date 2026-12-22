@@ -1,0 +1,199 @@
+section,cohort,definition_or_pair,n,events,primary_metric,estimate,ci_lo,ci_hi,p_value,notes
+PartA_Concordance_DX,TCGA_DX,CONCH_S_TIL_HE_vs_LScore_0to6,141,,Spearman_rho,0.290264,,,0.00048032683487017814,
+PartA_Concordance_DX,TCGA_DX,CONCH_S_TIL_HE_vs_L_Dist_0to3,141,,Spearman_rho,0.231002,,,0.0058520064340368836,
+PartA_Concordance_DX,TCGA_DX,CONCH_S_TIL_HE_vs_L_Dens_0to3,141,,Spearman_rho,0.33812,,,4.119775386354913e-05,
+PartA_Concordance_DX,TCGA_DX,CONCH_S_TIL_HE_vs_Saltz_TIL_Pct,210,,Spearman_rho,0.485231,,,8.399023990137545e-14,
+PartA_Concordance_DX,TCGA_DX,CONCH_S_TIL_HE_vs_Saltz_Pattern_Ord,203,,Spearman_rho,0.20835,,,0.0028543342565343728,
+PartA_Concordance_DX,TCGA_DX,CONCH_S_TIL_HE_vs_DNAm_Leuk,236,,Spearman_rho,0.324887,,,3.331996406228932e-07,
+PartA_Concordance_DX,TCGA_DX,CONCH_S_TIL_HE_vs_CYT_RNA,237,,Spearman_rho,0.398286,,,1.960537558419034e-10,
+PartA_Concordance_DX,TCGA_DX,CONCH_Intratumoral_vs_LScore_0to6,141,,Spearman_rho,0.291115,,,0.00046143541853310255,
+PartA_Concordance_DX,TCGA_DX,CONCH_Intratumoral_vs_L_Dist_0to3,141,,Spearman_rho,0.231049,,,0.005841745117610768,
+PartA_Concordance_DX,TCGA_DX,CONCH_Intratumoral_vs_L_Dens_0to3,141,,Spearman_rho,0.343288,,,3.0810491201103356e-05,
+PartA_Concordance_DX,TCGA_DX,CONCH_Intratumoral_vs_Saltz_TIL_Pct,210,,Spearman_rho,0.443452,,,1.5760470815291002e-11,
+PartA_Concordance_DX,TCGA_DX,CONCH_Intratumoral_vs_Saltz_Pattern_Ord,203,,Spearman_rho,0.193976,,,0.005553217728429118,
+PartA_Concordance_DX,TCGA_DX,CONCH_Intratumoral_vs_DNAm_Leuk,236,,Spearman_rho,0.33869,,,9.612173982658157e-08,
+PartA_Concordance_DX,TCGA_DX,CONCH_Intratumoral_vs_CYT_RNA,237,,Spearman_rho,0.419222,,,1.668872738298539e-11,
+PartA_Concordance_DX,TCGA_DX,CONCH_Stromal_vs_LScore_0to6,141,,Spearman_rho,0.165656,,,0.04963038743652488,
+PartA_Concordance_DX,TCGA_DX,CONCH_Stromal_vs_L_Dist_0to3,141,,Spearman_rho,0.130147,,,0.12399799415998287,
+PartA_Concordance_DX,TCGA_DX,CONCH_Stromal_vs_L_Dens_0to3,141,,Spearman_rho,0.189648,,,0.024298457647300892,
+PartA_Concordance_DX,TCGA_DX,CONCH_Stromal_vs_Saltz_TIL_Pct,210,,Spearman_rho,0.530999,,,1.1262395121612417e-16,
+PartA_Concordance_DX,TCGA_DX,CONCH_Stromal_vs_Saltz_Pattern_Ord,203,,Spearman_rho,0.237576,,,0.0006424404450275867,
+PartA_Concordance_DX,TCGA_DX,CONCH_Stromal_vs_DNAm_Leuk,236,,Spearman_rho,0.199041,,,0.0021242819543514785,
+PartA_Concordance_DX,TCGA_DX,CONCH_Stromal_vs_CYT_RNA,237,,Spearman_rho,0.229831,,,0.00036057385512715316,
+PartA_Concordance_DX,TCGA_DX,CONCH_FracPos_vs_LScore_0to6,141,,Spearman_rho,0.248765,,,0.0029344133874547314,
+PartA_Concordance_DX,TCGA_DX,CONCH_FracPos_vs_L_Dist_0to3,141,,Spearman_rho,0.199898,,,0.017474379507860172,
+PartA_Concordance_DX,TCGA_DX,CONCH_FracPos_vs_L_Dens_0to3,141,,Spearman_rho,0.291169,,,0.000460271745002983,
+PartA_Concordance_DX,TCGA_DX,CONCH_FracPos_vs_Saltz_TIL_Pct,210,,Spearman_rho,0.55003,,,5.29472939099592e-18,
+PartA_Concordance_DX,TCGA_DX,CONCH_FracPos_vs_Saltz_Pattern_Ord,203,,Spearman_rho,0.245837,,,0.00040712657427036304,
+PartA_Concordance_DX,TCGA_DX,CONCH_FracPos_vs_DNAm_Leuk,236,,Spearman_rho,0.309917,,,1.1987766373980918e-06,
+PartA_Concordance_DX,TCGA_DX,CONCH_FracPos_vs_CYT_RNA,237,,Spearman_rho,0.399616,,,1.6849762327584265e-10,
+PartA_Concordance_DX,TCGA_DX,CONCH_Top25_vs_LScore_0to6,141,,Spearman_rho,0.242159,,,0.003814943943673556,
+PartA_Concordance_DX,TCGA_DX,CONCH_Top25_vs_L_Dist_0to3,141,,Spearman_rho,0.199022,,,0.017984414089578384,
+PartA_Concordance_DX,TCGA_DX,CONCH_Top25_vs_L_Dens_0to3,141,,Spearman_rho,0.273941,,,0.0010125256579473552,
+PartA_Concordance_DX,TCGA_DX,CONCH_Top25_vs_Saltz_TIL_Pct,210,,Spearman_rho,0.593334,,,2.322563510467873e-21,
+PartA_Concordance_DX,TCGA_DX,CONCH_Top25_vs_Saltz_Pattern_Ord,203,,Spearman_rho,0.281842,,,4.626579484779656e-05,
+PartA_Concordance_DX,TCGA_DX,CONCH_Top25_vs_DNAm_Leuk,236,,Spearman_rho,0.308203,,,1.3819530806556883e-06,
+PartA_Concordance_DX,TCGA_DX,CONCH_Top25_vs_CYT_RNA,237,,Spearman_rho,0.376678,,,2.0942165328707914e-09,
+PartA_Concordance_DX,TCGA_DX,TCGA_BCR_Lymph_Pct_vs_LScore_0to6,140,,Spearman_rho,0.104986,,,0.21701893970911962,
+PartA_Concordance_DX,TCGA_DX,TCGA_BCR_Lymph_Pct_vs_L_Dist_0to3,140,,Spearman_rho,0.077055,,,0.3655199990482865,
+PartA_Concordance_DX,TCGA_DX,TCGA_BCR_Lymph_Pct_vs_L_Dens_0to3,140,,Spearman_rho,0.147724,,,0.08154441296266039,
+PartA_Concordance_DX,TCGA_DX,TCGA_BCR_Lymph_Pct_vs_Saltz_TIL_Pct,210,,Spearman_rho,0.002748,,,0.968420161126642,
+PartA_Concordance_DX,TCGA_DX,TCGA_BCR_Lymph_Pct_vs_Saltz_Pattern_Ord,203,,Spearman_rho,-0.056223,,,0.4256063033745777,
+PartA_Concordance_DX,TCGA_DX,TCGA_BCR_Lymph_Pct_vs_DNAm_Leuk,235,,Spearman_rho,0.153409,,,0.018616613740633496,
+PartA_Concordance_DX,TCGA_DX,TCGA_BCR_Lymph_Pct_vs_CYT_RNA,236,,Spearman_rho,0.184167,,,0.004532354216790279,
+PartA_Concordance_DX,TCGA_DX,DNAm_Leukocyte_Frac_vs_LScore_0to6,141,,Spearman_rho,0.463215,,,7.299194960086268e-09,
+PartA_Concordance_DX,TCGA_DX,DNAm_Leukocyte_Frac_vs_L_Dist_0to3,141,,Spearman_rho,0.420503,,,2.086109420410159e-07,
+PartA_Concordance_DX,TCGA_DX,DNAm_Leukocyte_Frac_vs_L_Dens_0to3,141,,Spearman_rho,0.446554,,,2.8521640805974848e-08,
+PartA_Concordance_DX,TCGA_DX,DNAm_Leukocyte_Frac_vs_Saltz_TIL_Pct,209,,Spearman_rho,0.29416,,,1.5381744152969264e-05,
+PartA_Concordance_DX,TCGA_DX,DNAm_Leukocyte_Frac_vs_Saltz_Pattern_Ord,202,,Spearman_rho,0.214859,,,0.0021354678937052546,
+PartA_Concordance_DX,TCGA_DX,DNAm_Leukocyte_Frac_vs_DNAm_Leuk,236,,Spearman_rho,1.0,,,0.0,
+PartA_Concordance_DX,TCGA_DX,DNAm_Leukocyte_Frac_vs_CYT_RNA,236,,Spearman_rho,0.745005,,,4.985052565871867e-43,
+PartA_Concordance_DX,TCGA_DX,CYT_RNA_vs_LScore_0to6,141,,Spearman_rho,0.466812,,,5.386156324925165e-09,
+PartA_Concordance_DX,TCGA_DX,CYT_RNA_vs_L_Dist_0to3,141,,Spearman_rho,0.406562,,,5.659339741057796e-07,
+PartA_Concordance_DX,TCGA_DX,CYT_RNA_vs_L_Dens_0to3,141,,Spearman_rho,0.478062,,,2.0345859317261654e-09,
+PartA_Concordance_DX,TCGA_DX,CYT_RNA_vs_Saltz_TIL_Pct,210,,Spearman_rho,0.369113,,,3.5287924508905707e-08,
+PartA_Concordance_DX,TCGA_DX,CYT_RNA_vs_Saltz_Pattern_Ord,203,,Spearman_rho,0.259477,,,0.00018520294533521119,
+PartA_Concordance_DX,TCGA_DX,CYT_RNA_vs_DNAm_Leuk,236,,Spearman_rho,0.745005,,,4.985052565871867e-43,
+PartA_Concordance_DX,TCGA_DX,Saltz_TIL_Pct_vs_LScore_0to6,125,,Spearman_rho,0.256378,,,0.0039018117944279824,
+PartA_Concordance_DX,TCGA_DX,Saltz_TIL_Pct_vs_L_Dist_0to3,125,,Spearman_rho,0.206785,,,0.020680414181268904,
+PartA_Concordance_DX,TCGA_DX,Saltz_TIL_Pct_vs_L_Dens_0to3,125,,Spearman_rho,0.292003,,,0.0009524421657368967,
+PartA_Concordance_DX,TCGA_DX,Saltz_TIL_Pct_vs_Saltz_Pattern_Ord,203,,Spearman_rho,0.576382,,,2.2949701055231686e-19,
+PartA_Concordance_DX,TCGA_DX,Saltz_TIL_Pct_vs_DNAm_Leuk,209,,Spearman_rho,0.29416,,,1.5381744152969264e-05,
+PartA_Concordance_DX,TCGA_DX,Saltz_TIL_Pct_vs_CYT_RNA,210,,Spearman_rho,0.369113,,,3.5287924508905707e-08,
+PartA_ExactMatch,TCGA_DX_SameSlide,CONCH_S_TIL_HE_vs_Saltz_TIL_Pct_SameDX1,204,,Spearman_rho,0.492871,,,6.963224593797673e-14,"CONCH_Intratumoral rho=0.4522, P=1.125e-11"
+PartA_Brisk_vs_NonBrisk,TCGA_DX,S_TIL_HE_Brisk_vs_NonBrisk,203,,Cliffs_delta,0.33319,,,9.723999651831843e-05,"n_brisk=133, n_nonbrisk=70"
+PartA_Brisk_vs_NonBrisk,TCGA_DX,S_TIL_intratumoral_Brisk_vs_NonBrisk,203,,Cliffs_delta,0.305048,,,0.0003595896672767483,"n_brisk=133, n_nonbrisk=70"
+PartA_Brisk_vs_NonBrisk,TCGA_DX,BCR_LYM_Brisk_vs_NonBrisk,203,,Cliffs_delta,-0.096241,,,0.24211839869359975,"n_brisk=133, n_nonbrisk=70"
+PartA_Brisk_vs_NonBrisk,TCGA_DX,LEUK_Brisk_vs_NonBrisk,202,,Cliffs_delta,0.28961,,,0.0007170186307792508,"n_brisk=132, n_nonbrisk=70"
+PartA_Brisk_vs_NonBrisk,TCGA_DX,S_CYT_Brisk_vs_NonBrisk,203,,Cliffs_delta,0.384318,,,6.936735921793481e-06,"n_brisk=133, n_nonbrisk=70"
+PartA_Brisk_vs_NonBrisk,TCGA_DX,LSCORE_Brisk_vs_NonBrisk,119,,Cliffs_delta,0.110694,,,0.3119285275513828,"n_brisk=78, n_nonbrisk=41"
+PartA_FrozenBlock_Concordance,TCGA_TS_All,TS_S_TIL_HE_vs_LScore,81,,Spearman_rho,0.420909,,,9.126602535105635e-05,Matching frozen top-section block graded by TCGA 2015 dermatopathologists
+PartA_FrozenBlock_Concordance,TCGA_TS_All,TS_S_TIL_intratumoral_vs_LScore,81,,Spearman_rho,0.395402,,,0.00025881433846460243,Matching frozen top-section block graded by TCGA 2015 dermatopathologists
+PartA_FrozenBlock_Concordance,TCGA_TS_All,TS_S_CYT_vs_LScore,81,,Spearman_rho,0.492933,,,2.9394641337676297e-06,Matching frozen top-section block graded by TCGA 2015 dermatopathologists
+PartA_PairedBlock_Check,TCGA_Paired_DX_TS,Paired_DX_CONCH_vs_SaltzDX1,74,,Spearman_rho,0.608175,,,9.069183888717978e-09,Same-patient comparison against DX1-derived Saltz TIL%
+PartA_PairedBlock_Check,TCGA_Paired_DX_TS,Paired_TS_CONCH_vs_SaltzDX1,74,,Spearman_rho,0.364087,,,0.0014282186662926116,Same-patient comparison against DX1-derived Saltz TIL%
+PartB_TILHigh_MV_OS,TCGA_DX,CONCH_Locked_Ref,92,32.0,MV_Cox_HR_OS,2.564776,1.216915,5.405534,0.013284023623048298,M=41/H=78/C=77/CH=41; Jaccard=1.000; kappa=1.000
+PartB_TILHigh_MV_DSS,TCGA_DX,CONCH_Locked_Ref,92,27.0,MV_Cox_HR_DSS,2.867468,1.274466,6.451622,0.010891645837833612,M=41/H=78/C=77/CH=41; Jaccard=1.000; kappa=1.000
+PartB_4Q_MITC_vs_Hot_MV_OS,TCGA_DX,CONCH_Locked_Ref,193,79.0,MV_Cox_HR_OS,2.605261,1.262366,5.376715,0.009591502328541758,M=41/H=78/C=77/CH=41; Jaccard=1.000; kappa=1.000
+PartB_4Q_Cold_vs_Hot_MV_OS,TCGA_DX,CONCH_Locked_Ref,193,79.0,MV_Cox_HR_OS,2.04984,1.133768,3.706087,0.017526761866552956,M=41/H=78/C=77/CH=41; Jaccard=1.000; kappa=1.000
+PartC_TwoAxis_20gene_MITC_vs_Hot,TCGA_DX,CONCH_Locked_Ref,116,,OLS_adj_beta_SD,1.093957,,,7.622466252263369e-11,"n_g1=40, n_g2=76, cliffs_delta=0.8559"
+PartC_TwoAxis_20gene_MITC_vs_Cold,TCGA_DX,CONCH_Locked_Ref,115,,OLS_adj_beta_SD,0.634617,,,0.00018271171283064998,"n_g1=40, n_g2=75, cliffs_delta=0.4213"
+PartC_Axis2_8gene_MITC_vs_Hot,TCGA_DX,CONCH_Locked_Ref,116,,OLS_adj_beta_SD,0.962207,,,2.2329346279189517e-07,"n_g1=40, n_g2=76, cliffs_delta=0.6730"
+PartC_Axis2_8gene_MITC_vs_Cold,TCGA_DX,CONCH_Locked_Ref,115,,OLS_adj_beta_SD,0.712541,,,0.00026060707124789755,"n_g1=40, n_g2=75, cliffs_delta=0.3940"
+PartC_DNAM6_MITC_vs_Hot,TCGA_DX,CONCH_Locked_Ref,116,,OLS_adj_beta_SD,0.932087,,,8.379232216940584e-11,"n_g1=40, n_g2=76, cliffs_delta=0.8809"
+PartC_DNAM6_MITC_vs_Cold,TCGA_DX,CONCH_Locked_Ref,115,,OLS_adj_beta_SD,0.433453,,,0.0013349489757483455,"n_g1=40, n_g2=75, cliffs_delta=0.3207"
+PartB_TILHigh_MV_OS,TCGA_DX,LScore_ge3,60,20.0,MV_Cox_HR_OS,2.131295,0.748412,6.069404,0.1564190455683666,M=21/H=49/C=49/CH=22; Jaccard=0.314; kappa=0.377
+PartB_TILHigh_MV_DSS,TCGA_DX,LScore_ge3,60,19.0,MV_Cox_HR_DSS,1.67975,0.549716,5.132764,0.3627959100679752,M=21/H=49/C=49/CH=22; Jaccard=0.314; kappa=0.377
+PartB_4Q_MITC_vs_Hot_MV_OS,TCGA_DX,LScore_ge3,127,50.0,MV_Cox_HR_OS,1.623631,0.605602,4.352989,0.33543665630328656,M=21/H=49/C=49/CH=22; Jaccard=0.314; kappa=0.377
+PartB_4Q_Cold_vs_Hot_MV_OS,TCGA_DX,LScore_ge3,127,50.0,MV_Cox_HR_OS,4.310389,2.035227,9.128933,0.00013566365865506756,M=21/H=49/C=49/CH=22; Jaccard=0.314; kappa=0.377
+PartC_TwoAxis_20gene_MITC_vs_Hot,TCGA_DX,LScore_ge3,68,,OLS_adj_beta_SD,1.074593,,,2.703285051936265e-06,"n_g1=21, n_g2=47, cliffs_delta=0.7386"
+PartC_TwoAxis_20gene_MITC_vs_Cold,TCGA_DX,LScore_ge3,70,,OLS_adj_beta_SD,0.230632,,,0.3666170418458779,"n_g1=21, n_g2=49, cliffs_delta=-0.0049"
+PartC_Axis2_8gene_MITC_vs_Hot,TCGA_DX,LScore_ge3,68,,OLS_adj_beta_SD,0.984835,,,0.0002477646217744649,"n_g1=21, n_g2=47, cliffs_delta=0.5279"
+PartC_Axis2_8gene_MITC_vs_Cold,TCGA_DX,LScore_ge3,70,,OLS_adj_beta_SD,0.492042,,,0.09091823406265413,"n_g1=21, n_g2=49, cliffs_delta=0.1876"
+PartC_DNAM6_MITC_vs_Hot,TCGA_DX,LScore_ge3,68,,OLS_adj_beta_SD,1.044819,,,4.660285526047483e-09,"n_g1=21, n_g2=47, cliffs_delta=0.8784"
+PartC_DNAM6_MITC_vs_Cold,TCGA_DX,LScore_ge3,70,,OLS_adj_beta_SD,-0.068971,,,0.7431478401926457,"n_g1=21, n_g2=49, cliffs_delta=-0.2906"
+PartB_TILHigh_MV_OS,TCGA_DX,LScore_ge4,47,18.0,MV_Cox_HR_OS,1.765382,0.60917,5.116098,0.2951232496959403,M=19/H=37/C=51/CH=34; Jaccard=0.257; kappa=0.302
+PartB_TILHigh_MV_DSS,TCGA_DX,LScore_ge4,47,17.0,MV_Cox_HR_DSS,1.424424,0.456746,4.442257,0.5421182152167043,M=19/H=37/C=51/CH=34; Jaccard=0.257; kappa=0.302
+PartB_4Q_MITC_vs_Hot_MV_OS,TCGA_DX,LScore_ge4,127,50.0,MV_Cox_HR_OS,1.368815,0.495263,3.78315,0.5450017937991326,M=19/H=37/C=51/CH=34; Jaccard=0.257; kappa=0.302
+PartB_4Q_Cold_vs_Hot_MV_OS,TCGA_DX,LScore_ge4,127,50.0,MV_Cox_HR_OS,3.281425,1.504006,7.159382,0.0028328582654257735,M=19/H=37/C=51/CH=34; Jaccard=0.257; kappa=0.302
+PartC_TwoAxis_20gene_MITC_vs_Hot,TCGA_DX,LScore_ge4,54,,OLS_adj_beta_SD,1.067728,,,1.442057595913538e-05,"n_g1=19, n_g2=35, cliffs_delta=0.7414"
+PartC_TwoAxis_20gene_MITC_vs_Cold,TCGA_DX,LScore_ge4,70,,OLS_adj_beta_SD,0.166389,,,0.5248290470333477,"n_g1=19, n_g2=51, cliffs_delta=-0.0526"
+PartC_Axis2_8gene_MITC_vs_Hot,TCGA_DX,LScore_ge4,54,,OLS_adj_beta_SD,0.987377,,,0.0006177173377595978,"n_g1=19, n_g2=35, cliffs_delta=0.4767"
+PartC_Axis2_8gene_MITC_vs_Cold,TCGA_DX,LScore_ge4,70,,OLS_adj_beta_SD,0.433464,,,0.1464599358112233,"n_g1=19, n_g2=51, cliffs_delta=0.1414"
+PartC_DNAM6_MITC_vs_Hot,TCGA_DX,LScore_ge4,54,,OLS_adj_beta_SD,0.909578,,,1.2679295328662394e-06,"n_g1=19, n_g2=35, cliffs_delta=0.8556"
+PartC_DNAM6_MITC_vs_Cold,TCGA_DX,LScore_ge4,70,,OLS_adj_beta_SD,-0.111867,,,0.603023685535737,"n_g1=19, n_g2=51, cliffs_delta=-0.3044"
+PartB_TILHigh_MV_OS,TCGA_DX,LScore_ge2_Present,93,37.0,MV_Cox_HR_OS,2.447074,1.219501,4.910346,0.011788243543108588,M=43/H=62/C=27/CH=9; Jaccard=0.447; kappa=0.507
+PartB_TILHigh_MV_DSS,TCGA_DX,LScore_ge2_Present,92,33.0,MV_Cox_HR_DSS,2.226122,1.059266,4.678351,0.03469414853092926,M=43/H=62/C=27/CH=9; Jaccard=0.447; kappa=0.507
+PartB_4Q_MITC_vs_Hot_MV_OS,TCGA_DX,LScore_ge2_Present,127,50.0,MV_Cox_HR_OS,2.471878,1.24588,4.904311,0.009629313236813413,M=43/H=62/C=27/CH=9; Jaccard=0.447; kappa=0.507
+PartB_4Q_Cold_vs_Hot_MV_OS,TCGA_DX,LScore_ge2_Present,127,50.0,MV_Cox_HR_OS,4.24991,1.778262,10.156958,0.0011343271924637577,M=43/H=62/C=27/CH=9; Jaccard=0.447; kappa=0.507
+PartC_TwoAxis_20gene_MITC_vs_Hot,TCGA_DX,LScore_ge2_Present,103,,OLS_adj_beta_SD,0.96318,,,2.558957123448083e-06,"n_g1=43, n_g2=60, cliffs_delta=0.6806"
+PartC_TwoAxis_20gene_MITC_vs_Cold,TCGA_DX,LScore_ge2_Present,70,,OLS_adj_beta_SD,0.374058,,,0.10713620510094955,"n_g1=43, n_g2=27, cliffs_delta=0.2524"
+PartC_Axis2_8gene_MITC_vs_Hot,TCGA_DX,LScore_ge2_Present,103,,OLS_adj_beta_SD,0.737597,,,0.0012664728571118314,"n_g1=43, n_g2=60, cliffs_delta=0.4574"
+PartC_Axis2_8gene_MITC_vs_Cold,TCGA_DX,LScore_ge2_Present,70,,OLS_adj_beta_SD,0.420201,,,0.11516004517562813,"n_g1=43, n_g2=27, cliffs_delta=0.2989"
+PartC_DNAM6_MITC_vs_Hot,TCGA_DX,LScore_ge2_Present,103,,OLS_adj_beta_SD,0.94474,,,1.1204433398555746e-08,"n_g1=43, n_g2=60, cliffs_delta=0.8279"
+PartC_DNAM6_MITC_vs_Cold,TCGA_DX,LScore_ge2_Present,70,,OLS_adj_beta_SD,0.240053,,,0.2100506036446554,"n_g1=43, n_g2=27, cliffs_delta=0.1680"
+PartB_TILHigh_MV_OS,TCGA_DX,Saltz_TIL_geMedian,91,32.0,MV_Cox_HR_OS,2.233691,1.084385,4.601112,0.029280590166405326,M=40/H=65/C=65/CH=40; Jaccard=0.382; kappa=0.454
+PartB_TILHigh_MV_DSS,TCGA_DX,Saltz_TIL_geMedian,90,27.0,MV_Cox_HR_DSS,2.491062,1.131823,5.482648,0.02335252384443914,M=40/H=65/C=65/CH=40; Jaccard=0.382; kappa=0.454
+PartB_4Q_MITC_vs_Hot_MV_OS,TCGA_DX,Saltz_TIL_geMedian,177,77.0,MV_Cox_HR_OS,1.826792,0.903737,3.692633,0.09333061168249178,M=40/H=65/C=65/CH=40; Jaccard=0.382; kappa=0.454
+PartB_4Q_Cold_vs_Hot_MV_OS,TCGA_DX,Saltz_TIL_geMedian,177,77.0,MV_Cox_HR_OS,2.462455,1.346589,4.502996,0.00343072810960294,M=40/H=65/C=65/CH=40; Jaccard=0.382; kappa=0.454
+PartC_TwoAxis_20gene_MITC_vs_Hot,TCGA_DX,Saltz_TIL_geMedian,101,,OLS_adj_beta_SD,0.669063,,,0.001608776761221436,"n_g1=38, n_g2=63, cliffs_delta=0.6115"
+PartC_TwoAxis_20gene_MITC_vs_Cold,TCGA_DX,Saltz_TIL_geMedian,102,,OLS_adj_beta_SD,-0.025199,,,0.8978326071980093,"n_g1=38, n_g2=64, cliffs_delta=-0.0214"
+PartC_Axis2_8gene_MITC_vs_Hot,TCGA_DX,Saltz_TIL_geMedian,101,,OLS_adj_beta_SD,0.307448,,,0.1676577004431605,"n_g1=38, n_g2=63, cliffs_delta=0.3116"
+PartC_Axis2_8gene_MITC_vs_Cold,TCGA_DX,Saltz_TIL_geMedian,102,,OLS_adj_beta_SD,-0.015342,,,0.9457141795569618,"n_g1=38, n_g2=64, cliffs_delta=-0.0238"
+PartC_DNAM6_MITC_vs_Hot,TCGA_DX,Saltz_TIL_geMedian,101,,OLS_adj_beta_SD,0.50341,,,0.003443047520770118,"n_g1=38, n_g2=63, cliffs_delta=0.6942"
+PartC_DNAM6_MITC_vs_Cold,TCGA_DX,Saltz_TIL_geMedian,102,,OLS_adj_beta_SD,-0.240807,,,0.12357673045926382,"n_g1=38, n_g2=64, cliffs_delta=-0.1653"
+PartB_TILHigh_MV_OS,TCGA_DX,Saltz_SameSlide_geMedian,89,31.0,MV_Cox_HR_OS,2.41759,1.164854,5.017573,0.017808926898673468,M=38/H=64/C=64/CH=38; Jaccard=0.377; kappa=0.450
+PartB_TILHigh_MV_DSS,TCGA_DX,Saltz_SameSlide_geMedian,88,26.0,MV_Cox_HR_DSS,2.72795,1.226946,6.065234,0.013829520955153293,M=38/H=64/C=64/CH=38; Jaccard=0.377; kappa=0.450
+PartB_4Q_MITC_vs_Hot_MV_OS,TCGA_DX,Saltz_SameSlide_geMedian,172,75.0,MV_Cox_HR_OS,1.966983,0.963753,4.014535,0.06309306694130681,M=38/H=64/C=64/CH=38; Jaccard=0.377; kappa=0.450
+PartB_4Q_Cold_vs_Hot_MV_OS,TCGA_DX,Saltz_SameSlide_geMedian,172,75.0,MV_Cox_HR_OS,2.559025,1.385976,4.724908,0.0026714658676986252,M=38/H=64/C=64/CH=38; Jaccard=0.377; kappa=0.450
+PartC_TwoAxis_20gene_MITC_vs_Hot,TCGA_DX,Saltz_SameSlide_geMedian,99,,OLS_adj_beta_SD,0.665918,,,0.0017641454000907827,"n_g1=37, n_g2=62, cliffs_delta=0.6173"
+PartC_TwoAxis_20gene_MITC_vs_Cold,TCGA_DX,Saltz_SameSlide_geMedian,100,,OLS_adj_beta_SD,0.003218,,,0.9870555530317444,"n_g1=37, n_g2=63, cliffs_delta=-0.0047"
+PartC_Axis2_8gene_MITC_vs_Hot,TCGA_DX,Saltz_SameSlide_geMedian,99,,OLS_adj_beta_SD,0.296547,,,0.18483749702620844,"n_g1=37, n_g2=62, cliffs_delta=0.3243"
+PartC_Axis2_8gene_MITC_vs_Cold,TCGA_DX,Saltz_SameSlide_geMedian,100,,OLS_adj_beta_SD,0.012566,,,0.9561234982530945,"n_g1=37, n_g2=63, cliffs_delta=-0.0082"
+PartC_DNAM6_MITC_vs_Hot,TCGA_DX,Saltz_SameSlide_geMedian,99,,OLS_adj_beta_SD,0.539521,,,0.0009897565085568243,"n_g1=37, n_g2=62, cliffs_delta=0.7350"
+PartC_DNAM6_MITC_vs_Cold,TCGA_DX,Saltz_SameSlide_geMedian,100,,OLS_adj_beta_SD,-0.192029,,,0.20080335526398746,"n_g1=37, n_g2=63, cliffs_delta=-0.1506"
+PartB_TILHigh_MV_OS,TCGA_DX,Saltz_Brisk_vs_NonBrisk,114,38.0,MV_Cox_HR_OS,2.631024,1.329483,5.206753,0.005474377782978354,M=54/H=79/C=47/CH=23; Jaccard=0.338; kappa=0.381
+PartB_TILHigh_MV_DSS,TCGA_DX,Saltz_Brisk_vs_NonBrisk,113,33.0,MV_Cox_HR_DSS,2.658696,1.276924,5.535695,0.008968062668514853,M=54/H=79/C=47/CH=23; Jaccard=0.338; kappa=0.381
+PartB_4Q_MITC_vs_Hot_MV_OS,TCGA_DX,Saltz_Brisk_vs_NonBrisk,170,72.0,MV_Cox_HR_OS,2.066298,1.081631,3.947359,0.027979863248576636,M=54/H=79/C=47/CH=23; Jaccard=0.338; kappa=0.381
+PartB_4Q_Cold_vs_Hot_MV_OS,TCGA_DX,Saltz_Brisk_vs_NonBrisk,170,72.0,MV_Cox_HR_OS,3.142935,1.705472,5.791967,0.00024109427962198994,M=54/H=79/C=47/CH=23; Jaccard=0.338; kappa=0.381
+PartC_TwoAxis_20gene_MITC_vs_Hot,TCGA_DX,Saltz_Brisk_vs_NonBrisk,128,,OLS_adj_beta_SD,0.621084,,,0.00039632093970386125,"n_g1=52, n_g2=76, cliffs_delta=0.5607"
+PartC_TwoAxis_20gene_MITC_vs_Cold,TCGA_DX,Saltz_Brisk_vs_NonBrisk,98,,OLS_adj_beta_SD,-0.124257,,,0.5180887654286023,"n_g1=52, n_g2=46, cliffs_delta=-0.1371"
+PartC_Axis2_8gene_MITC_vs_Hot,TCGA_DX,Saltz_Brisk_vs_NonBrisk,128,,OLS_adj_beta_SD,0.307317,,,0.10536460060252398,"n_g1=52, n_g2=76, cliffs_delta=0.2809"
+PartC_Axis2_8gene_MITC_vs_Cold,TCGA_DX,Saltz_Brisk_vs_NonBrisk,98,,OLS_adj_beta_SD,-0.030944,,,0.8887224704996154,"n_g1=52, n_g2=46, cliffs_delta=-0.0602"
+PartC_DNAM6_MITC_vs_Hot,TCGA_DX,Saltz_Brisk_vs_NonBrisk,128,,OLS_adj_beta_SD,0.474715,,,0.0004285377327057309,"n_g1=52, n_g2=76, cliffs_delta=0.7065"
+PartC_DNAM6_MITC_vs_Cold,TCGA_DX,Saltz_Brisk_vs_NonBrisk,98,,OLS_adj_beta_SD,-0.164025,,,0.2783182959483578,"n_g1=52, n_g2=46, cliffs_delta=-0.1547"
+PartB_TILHigh_MV_OS,TCGA_Pool305,LScore_ge3,79,30.0,MV_Cox_HR_OS,2.116128,0.87782,5.10127,0.09498018170726473,M=29/H=62/C=63/CH=31; Jaccard=0.286; kappa=0.331
+PartB_TILHigh_MV_DSS,TCGA_Pool305,LScore_ge3,78,28.0,MV_Cox_HR_DSS,1.679452,0.639772,4.408695,0.2923813163576813,M=29/H=62/C=63/CH=31; Jaccard=0.286; kappa=0.331
+PartB_4Q_MITC_vs_Hot_MV_OS,TCGA_Pool305,LScore_ge3,167,76.0,MV_Cox_HR_OS,1.597864,0.708845,3.601873,0.25841211284907506,M=29/H=62/C=63/CH=31; Jaccard=0.286; kappa=0.331
+PartB_4Q_Cold_vs_Hot_MV_OS,TCGA_Pool305,LScore_ge3,167,76.0,MV_Cox_HR_OS,3.621423,1.959868,6.691628,3.992648386115895e-05,M=29/H=62/C=63/CH=31; Jaccard=0.286; kappa=0.331
+PartC_TwoAxis_20gene_MITC_vs_Hot,TCGA_Pool305,LScore_ge3,89,,OLS_adj_beta_SD,1.037127,,,7.056460299845585e-08,"n_g1=29, n_g2=60, cliffs_delta=0.7034"
+PartC_TwoAxis_20gene_MITC_vs_Cold,TCGA_Pool305,LScore_ge3,91,,OLS_adj_beta_SD,0.155552,,,0.478270074230103,"n_g1=29, n_g2=62, cliffs_delta=-0.0645"
+PartC_Axis2_8gene_MITC_vs_Hot,TCGA_Pool305,LScore_ge3,89,,OLS_adj_beta_SD,1.038296,,,6.685865943892309e-06,"n_g1=29, n_g2=60, cliffs_delta=0.5207"
+PartC_Axis2_8gene_MITC_vs_Cold,TCGA_Pool305,LScore_ge3,91,,OLS_adj_beta_SD,0.381809,,,0.12832231425338242,"n_g1=29, n_g2=62, cliffs_delta=0.1468"
+PartC_DNAM6_MITC_vs_Hot,TCGA_Pool305,LScore_ge3,89,,OLS_adj_beta_SD,0.84131,,,1.4256574675037319e-08,"n_g1=29, n_g2=60, cliffs_delta=0.8057"
+PartC_DNAM6_MITC_vs_Cold,TCGA_Pool305,LScore_ge3,91,,OLS_adj_beta_SD,-0.221346,,,0.22702885019186134,"n_g1=29, n_g2=62, cliffs_delta=-0.3771"
+PartB_TILHigh_MV_OS,TCGA_Pool305,LScore_ge4,60,25.0,MV_Cox_HR_OS,1.724463,0.665871,4.465988,0.261706946867732,M=24/H=45/C=68/CH=48; Jaccard=0.234; kappa=0.268
+PartB_TILHigh_MV_DSS,TCGA_Pool305,LScore_ge4,60,24.0,MV_Cox_HR_DSS,1.425186,0.523322,3.881272,0.48822834061764164,M=24/H=45/C=68/CH=48; Jaccard=0.234; kappa=0.268
+PartB_4Q_MITC_vs_Hot_MV_OS,TCGA_Pool305,LScore_ge4,167,76.0,MV_Cox_HR_OS,1.379868,0.571774,3.33005,0.473788347389721,M=24/H=45/C=68/CH=48; Jaccard=0.234; kappa=0.268
+PartB_4Q_Cold_vs_Hot_MV_OS,TCGA_Pool305,LScore_ge4,167,76.0,MV_Cox_HR_OS,3.109396,1.615355,5.985274,0.0006857378110058396,M=24/H=45/C=68/CH=48; Jaccard=0.234; kappa=0.268
+PartC_TwoAxis_20gene_MITC_vs_Hot,TCGA_Pool305,LScore_ge4,67,,OLS_adj_beta_SD,1.022715,,,2.0698880759442824e-06,"n_g1=24, n_g2=43, cliffs_delta=0.7229"
+PartC_TwoAxis_20gene_MITC_vs_Cold,TCGA_Pool305,LScore_ge4,91,,OLS_adj_beta_SD,0.133725,,,0.5546755846547686,"n_g1=24, n_g2=67, cliffs_delta=-0.0721"
+PartC_Axis2_8gene_MITC_vs_Hot,TCGA_Pool305,LScore_ge4,67,,OLS_adj_beta_SD,0.978709,,,0.00013521912432024998,"n_g1=24, n_g2=43, cliffs_delta=0.4845"
+PartC_Axis2_8gene_MITC_vs_Cold,TCGA_Pool305,LScore_ge4,91,,OLS_adj_beta_SD,0.336144,,,0.19507288595909367,"n_g1=24, n_g2=67, cliffs_delta=0.1331"
+PartC_DNAM6_MITC_vs_Hot,TCGA_Pool305,LScore_ge4,67,,OLS_adj_beta_SD,0.770958,,,3.954913375836576e-06,"n_g1=24, n_g2=43, cliffs_delta=0.8120"
+PartC_DNAM6_MITC_vs_Cold,TCGA_Pool305,LScore_ge4,91,,OLS_adj_beta_SD,-0.17879,,,0.3449032402736794,"n_g1=24, n_g2=67, cliffs_delta=-0.3408"
+PartB_TILHigh_MV_OS,TCGA_Pool305,Saltz_TIL_geMedian,110,40.0,MV_Cox_HR_OS,2.233425,1.15482,4.319447,0.016954482529388224,M=48/H=81/C=80/CH=48; Jaccard=0.300; kappa=0.346
+PartB_TILHigh_MV_DSS,TCGA_Pool305,Saltz_TIL_geMedian,109,35.0,MV_Cox_HR_DSS,2.4636,1.214665,4.996708,0.012456029382035863,M=48/H=81/C=80/CH=48; Jaccard=0.300; kappa=0.346
+PartB_4Q_MITC_vs_Hot_MV_OS,TCGA_Pool305,Saltz_TIL_geMedian,215,97.0,MV_Cox_HR_OS,1.723336,0.913269,3.251928,0.09297072365260542,M=48/H=81/C=80/CH=48; Jaccard=0.300; kappa=0.346
+PartB_4Q_Cold_vs_Hot_MV_OS,TCGA_Pool305,Saltz_TIL_geMedian,215,97.0,MV_Cox_HR_OS,2.190174,1.279263,3.749708,0.004267284431041586,M=48/H=81/C=80/CH=48; Jaccard=0.300; kappa=0.346
+PartC_TwoAxis_20gene_MITC_vs_Hot,TCGA_Pool305,Saltz_TIL_geMedian,125,,OLS_adj_beta_SD,0.625925,,,0.0006320268997030406,"n_g1=46, n_g2=79, cliffs_delta=0.5779"
+PartC_TwoAxis_20gene_MITC_vs_Cold,TCGA_Pool305,Saltz_TIL_geMedian,124,,OLS_adj_beta_SD,-0.034738,,,0.8322869700259098,"n_g1=46, n_g2=78, cliffs_delta=-0.0574"
+PartC_Axis2_8gene_MITC_vs_Hot,TCGA_Pool305,Saltz_TIL_geMedian,125,,OLS_adj_beta_SD,0.322359,,,0.09887024633414442,"n_g1=46, n_g2=79, cliffs_delta=0.2730"
+PartC_Axis2_8gene_MITC_vs_Cold,TCGA_Pool305,Saltz_TIL_geMedian,124,,OLS_adj_beta_SD,0.023037,,,0.9042712127391254,"n_g1=46, n_g2=78, cliffs_delta=-0.0167"
+PartC_DNAM6_MITC_vs_Hot,TCGA_Pool305,Saltz_TIL_geMedian,125,,OLS_adj_beta_SD,0.418733,,,0.004648627830456004,"n_g1=46, n_g2=79, cliffs_delta=0.6703"
+PartC_DNAM6_MITC_vs_Cold,TCGA_Pool305,Saltz_TIL_geMedian,124,,OLS_adj_beta_SD,-0.287941,,,0.02828731721244264,"n_g1=46, n_g2=78, cliffs_delta=-0.2163"
+PartB_TILHigh_MV_OS,TCGA_Pool305,Saltz_Brisk_vs_NonBrisk,130,49.0,MV_Cox_HR_OS,2.91694,1.586749,5.362248,0.0005685354341781842,M=62/H=92/C=61/CH=32; Jaccard=0.308; kappa=0.341
+PartB_TILHigh_MV_DSS,TCGA_Pool305,Saltz_Brisk_vs_NonBrisk,128,43.0,MV_Cox_HR_DSS,2.989971,1.55344,5.754922,0.0010439284171944122,M=62/H=92/C=61/CH=32; Jaccard=0.308; kappa=0.341
+PartB_4Q_MITC_vs_Hot_MV_OS,TCGA_Pool305,Saltz_Brisk_vs_NonBrisk,205,92.0,MV_Cox_HR_OS,2.30448,1.300544,4.08339,0.004232708262100036,M=62/H=92/C=61/CH=32; Jaccard=0.308; kappa=0.341
+PartB_4Q_Cold_vs_Hot_MV_OS,TCGA_Pool305,Saltz_Brisk_vs_NonBrisk,205,92.0,MV_Cox_HR_OS,2.502993,1.429904,4.381393,0.0013188944020515064,M=62/H=92/C=61/CH=32; Jaccard=0.308; kappa=0.341
+PartC_TwoAxis_20gene_MITC_vs_Hot,TCGA_Pool305,Saltz_Brisk_vs_NonBrisk,149,,OLS_adj_beta_SD,0.678499,,,2.6872544417575443e-05,"n_g1=60, n_g2=89, cliffs_delta=0.5850"
+PartC_TwoAxis_20gene_MITC_vs_Cold,TCGA_Pool305,Saltz_Brisk_vs_NonBrisk,119,,OLS_adj_beta_SD,-0.036891,,,0.8215397716141781,"n_g1=60, n_g2=59, cliffs_delta=-0.0814"
+PartC_Axis2_8gene_MITC_vs_Hot,TCGA_Pool305,Saltz_Brisk_vs_NonBrisk,149,,OLS_adj_beta_SD,0.37878,,,0.034250634406133344,"n_g1=60, n_g2=89, cliffs_delta=0.2652"
+PartC_Axis2_8gene_MITC_vs_Cold,TCGA_Pool305,Saltz_Brisk_vs_NonBrisk,119,,OLS_adj_beta_SD,-0.019083,,,0.9204802962558942,"n_g1=60, n_g2=59, cliffs_delta=-0.0520"
+PartC_DNAM6_MITC_vs_Hot,TCGA_Pool305,Saltz_Brisk_vs_NonBrisk,149,,OLS_adj_beta_SD,0.527603,,,2.1289079827746744e-05,"n_g1=60, n_g2=89, cliffs_delta=0.7322"
+PartC_DNAM6_MITC_vs_Cold,TCGA_Pool305,Saltz_Brisk_vs_NonBrisk,119,,OLS_adj_beta_SD,-0.060692,,,0.6378882063518332,"n_g1=60, n_g2=59, cliffs_delta=-0.0610"
+PartD_Continuous_TILxCYT,TCGA_DX,LScore_0to6,127,50.0,Interaction_HR,1.372362,0.999078,1.885115,0.050669558729482964,Z_C HR=0.54 (P=1.20e-04); LRT_int_vs_add=0.06021; LRT_int_vs_cyt=0.08991; C_cyt=0.747->C_int=0.752
+PartD_Continuous_TILxCYT,TCGA_DX,L_Dist_0to3,127,50.0,Interaction_HR,1.331653,0.961783,1.843764,0.08448255514906643,Z_C HR=0.55 (P=1.43e-04); LRT_int_vs_add=0.09111; LRT_int_vs_cyt=0.08773; C_cyt=0.747->C_int=0.753
+PartD_Continuous_TILxCYT,TCGA_DX,L_Dens_0to3,127,50.0,Interaction_HR,1.379652,1.002874,1.897984,0.04797414775727265,Z_C HR=0.53 (P=9.33e-05); LRT_int_vs_add=0.05935; LRT_int_vs_cyt=0.1396; C_cyt=0.747->C_int=0.746
+PartD_Continuous_TILxCYT,TCGA_DX,Saltz_log1p_TIL,177,77.0,Interaction_HR,0.968322,0.78093,1.200679,0.7692539218762573,Z_C HR=0.71 (P=5.95e-03); LRT_int_vs_add=0.7685; LRT_int_vs_cyt=0.5398; C_cyt=0.748->C_int=0.754
+PartD_Continuous_TILxCYT,TCGA_DX,Saltz_raw_TIL,177,77.0,Interaction_HR,1.070123,0.821116,1.394641,0.6160086178032164,Z_C HR=0.73 (P=1.37e-02); LRT_int_vs_add=0.6103; LRT_int_vs_cyt=0.4102; C_cyt=0.748->C_int=0.758
+PartD_Continuous_TILxCYT,TCGA_DX,Saltz_Pattern_Ord,170,72.0,Interaction_HR,0.858041,0.684199,1.076054,0.18503630476468802,Z_C HR=0.66 (P=7.39e-04); LRT_int_vs_add=0.1819; LRT_int_vs_cyt=0.2503; C_cyt=0.755->C_int=0.760
+PartD_Continuous_TILxCYT,TCGA_DX,CONCH_S_TIL_HE,193,79.0,Interaction_HR,0.995367,0.7834,1.264685,0.9696795593498604,Z_C HR=0.73 (P=7.93e-03); LRT_int_vs_add=0.9697; LRT_int_vs_cyt=0.4525; C_cyt=0.736->C_int=0.739
+PartD_Continuous_TILxCYT,TCGA_Pool305,LScore_0to6,167,76.0,Interaction_HR,1.372026,1.064097,1.769063,0.014725740492046929,Z_C HR=0.50 (P=8.47e-07); LRT_int_vs_add=0.01886; LRT_int_vs_cyt=0.04545; C_cyt=0.741->C_int=0.748
+PartD_Continuous_TILxCYT,TCGA_Pool305,L_Dist_0to3,167,76.0,Interaction_HR,1.390377,1.0743,1.799448,0.01225829962403495,Z_C HR=0.51 (P=9.37e-07); LRT_int_vs_add=0.01463; LRT_int_vs_cyt=0.03048; C_cyt=0.741->C_int=0.753
+PartD_Continuous_TILxCYT,TCGA_Pool305,L_Dens_0to3,167,76.0,Interaction_HR,1.31095,1.015852,1.691771,0.03744843150074803,Z_C HR=0.50 (P=9.81e-07); LRT_int_vs_add=0.04531; LRT_int_vs_cyt=0.1202; C_cyt=0.741->C_int=0.742
+PartD_Continuous_TILxCYT,TCGA_Pool305,Saltz_log1p_TIL,215,97.0,Interaction_HR,0.99063,0.812583,1.207691,0.9258026727573034,Z_C HR=0.67 (P=3.40e-04); LRT_int_vs_add=0.9258; LRT_int_vs_cyt=0.7285; C_cyt=0.749->C_int=0.756
+PartD_Continuous_TILxCYT,TCGA_Pool305,Saltz_raw_TIL,215,97.0,Interaction_HR,1.050925,0.835233,1.322318,0.6717127224192477,Z_C HR=0.68 (P=6.62e-04); LRT_int_vs_add=0.6685; LRT_int_vs_cyt=0.5635; C_cyt=0.749->C_int=0.758
+PartD_Continuous_TILxCYT,TCGA_Pool305,Saltz_Pattern_Ord,205,92.0,Interaction_HR,0.890887,0.730993,1.085756,0.25230740313686095,Z_C HR=0.61 (P=7.68e-06); LRT_int_vs_add=0.2542; LRT_int_vs_cyt=0.5074; C_cyt=0.757->C_int=0.758
+PartD_Continuous_TILxCYT,TCGA_Pool305,CONCH_S_TIL_HE,252,111.0,Interaction_HR,0.909119,0.742743,1.112762,0.3555346897473528,Z_C HR=0.65 (P=7.35e-05); LRT_int_vs_add=0.3455; LRT_int_vs_cyt=0.5034; C_cyt=0.738->C_int=0.736
+PartE_TCGA2015_TableS1D,TCGA_2015_Published,LScore_ge3_NonImmune_RNA_Subclass,161,44.0,Percent_NonImmune,27.3292,,,,44/161 (22 keratin + 22 MITF-low vs 117 immune) among 6-dermatopathologist LScore >= 3 melanomas

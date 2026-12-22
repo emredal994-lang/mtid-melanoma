@@ -1,0 +1,39 @@
+MTID Cutaneous Melanoma Multi-Cohort Audit - Software Environment Manifest
+==========================================================================
+Python: 3.12.16 (main, Nov  5 2026, 07:58:44) [GCC 12.2.0]
+
+Core Scientific & Statistical Python Packages:
+  numpy: 2.3.5
+  pandas: 2.3.3
+  scipy: 1.18.1
+  statsmodels: 0.15.0
+  lifelines: 0.30.3
+  scikit-learn: 1.9.1
+  torch: 2.15.0+cpu
+  matplotlib: 3.11.2
+  seaborn: 0.13.2
+  python-docx: 1.2.0
+
+Whole-Slide Image (SVS/DICOM) & Vision-Language Stack:
+  tifffile: 2026.11.12
+  opencv-python: 5.0.0.93
+  opencv-python-headless: 5.0.0.93
+  Pillow: 13.0.0
+  pydicom: 3.0.2
+  openslide: not-installed (HTTP byte-range streaming via tifffile + pydicom)
+  conch (MahmoodLab ViT-B-16): local source install
+  CONCH checkpoint SHA-256 (conch_pytorch_model.bin):
+    40a9644b9ba0e83a74576e0a5e5f7313599fa9c9cdaf3c20f8a3e271b0e9ae7c
+
+R Statistical Environment:
+  R version: 4.5.3 (2026-03-11)
+  survival: 3.8.12 (standard Cox, left-truncated Cox, cox.zph, Fine-Gray via finegray() + coxph())
+  jsonlite: 2.0.0
+  coxphf: not-installed
+  mice: not-installed
+  cmprsk: not-installed
+
+Exact Statistical Backend Attribution:
+  - Standard Cox, left-truncated Cox, proportional-hazards (cox.zph), DSS, and Fine-Gray competing-risks models (with patient-clustered robust SE via finegray() + coxph(id=...)): R survival 3.8.12.
+  - Firth penalized partial-likelihood Cox regression with profile penalized-likelihood 95% CIs and pLRT: exact Heinze-Schemper (2001) Jeffreys-prior Newton-Raphson / BFGS solver implemented in Python (scipy.optimize + numpy; 03_multimodal_survival_and_mechanisms.py).
+  - Multiple imputation (m = 20 chained equations with Rubin's pooling rules): Python scikit-learn 1.9.1 IterativeImputer / BayesianRidge + CoxPHFitter (04_purity_dnam_competing_risks_audit.py).

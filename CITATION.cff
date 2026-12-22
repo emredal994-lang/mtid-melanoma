@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or curated summary data, please cite the accompanying manuscript."
+type: software
+title: "Vascular-Myeloid Priming Collapse and a Dual Cytolytic Shield Drive Immune-Silent Cutaneous Melanoma"
+authors:
+  - family-names: "Dal"
+    given-names: "Emre"
+    affiliation: "Department of Pathology, Temple University Hospital, Philadelphia, Pennsylvania, USA"
+repository-code: "https://github.com/emredal994-lang/mtid-melanoma"
+license: MIT
+keywords:
+  - cutaneous melanoma
+  - morpho-transcriptomic immune discordance
+  - computational pathology
+  - immune-checkpoint blockade
+  - spatial transcriptomics
+  - single-cell RNA sequencing
+  - DNA methylation
