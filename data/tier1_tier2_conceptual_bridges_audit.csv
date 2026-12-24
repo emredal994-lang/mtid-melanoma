@@ -1,0 +1,30 @@
+bridge,cohort,n,metric,value,p_value,interpretation
+Within_Tier1,TCGA-SKCM_DX,231,Axis1(12g) vs Axis2(8g) (raw / purity+leuk adj r),+0.475 / +0.447,9.76e-15 / 9.75e-13,Diagnostic TCGA-SKCM
+Panel_Nesting,TCGA-SKCM_DX,231,TwoAxis(20g) vs Nested_6g_RNA (raw / purity+leuk adj r),+0.865 / +0.805,3.73e-72 / 8.67e-54,Diagnostic TCGA-SKCM
+Panel_Nesting,TCGA-SKCM_DX,231,6-Locus_DNAm vs Nested_6g_RNA (raw / purity+leuk adj r),+0.757 / +0.593,4.28e-45 / 2.51e-23,Diagnostic TCGA-SKCM
+Panel_Nesting,TCGA-SKCM_DX,231,6-Locus_DNAm vs TwoAxis(20g) (raw / purity+leuk adj r),+0.675 / +0.492,8.38e-33 / 1.81e-15,Diagnostic TCGA-SKCM
+Epigenetic_Bridge,TCGA-SKCM_DX,231,"6-Locus_DNAm vs DS_Synapse(6g, 0-ovlp) (raw / purity+leuk adj r)",+0.625 / +0.343,5.88e-27 / 9.18e-08,Diagnostic TCGA-SKCM
+Epigenetic_Bridge,TCGA-SKCM_DX,231,6-Locus_DNAm vs DS_UP11(0-ovlp) (raw / purity+leuk adj r),+0.239 / +0.101,2.13e-04 / 1.26e-01,Diagnostic TCGA-SKCM
+Proteomic_Bridge,TCGA-SKCM_DX,177,3-Protein_RPPA vs TwoAxis(20g) (raw / purity+leuk adj r),+0.264 / +0.353,3.11e-04 / 1.46e-06,Diagnostic TCGA-SKCM
+Proteomic_Bridge,TCGA-SKCM_DX,177,3-Protein_RPPA vs DS_Polarity(17g) (raw / purity+leuk adj r),+0.305 / +0.379,2.83e-05 / 1.93e-07,Diagnostic TCGA-SKCM
+Tier1_Tier2_Coupling,TCGA-SKCM_DX,231,"TwoAxis(20g) vs DS_Polarity(17g, 1 shared: RNF213) (raw / purity+leuk adj r)",+0.814 / +0.740,2.13e-57 / 2.83e-41,Diagnostic TCGA-SKCM
+Tier1_Tier2_Coupling,TCGA-SKCM_DX,231,TwoAxis(20g) vs DS_UP11(0 shared) (raw / purity+leuk adj r),+0.650 / +0.634,6.79e-30 / 2.32e-27,Diagnostic TCGA-SKCM
+Tier1_Tier2_Coupling,TCGA-SKCM_DX,231,Axis2(8g) vs DS_UP11(0 shared) (raw / purity+leuk adj r),+0.676 / +0.656,6.00e-33 / 8.07e-30,Diagnostic TCGA-SKCM
+Tier1_Tier2_Coupling,TCGA-SKCM_DX,231,Axis1(12g) vs DS_Synapse(6g) (raw / purity+leuk adj r),+0.786 / +0.641,6.67e-51 / 3.59e-28,Diagnostic TCGA-SKCM
+Tier1_Tier2_Coupling,TCGA-SKCM_DX,41,MITC vs Hot co-activation (>med Both TA+Pol),36/41 (87.8%) vs 7/78 (9.0%); UP11 35/41 (85.4%),4.10e-18,Within-MITC r=+0.736 (P=4.21e-08)
+Within_Tier1,CPTAC-CM,78,Axis1(12g) vs Axis2(8g) (r),+0.401,2.72e-04,External primary melanoma replication
+Panel_Nesting,CPTAC-CM,78,TwoAxis(20g) vs Nested_6g_RNA (r),+0.835,2.00e-21,External primary melanoma replication
+Tier1_Tier2_Coupling,CPTAC-CM,78,TwoAxis(20g) vs DS_Polarity(17g) (r),+0.713,2.53e-13,External primary melanoma replication
+Tier1_Tier2_Coupling,CPTAC-CM,78,TwoAxis(20g) vs DS_UP11(0 shared) (r),+0.409,1.98e-04,External primary melanoma replication
+Tier1_Tier2_Coupling,CPTAC-CM,78,Axis2(8g) vs DS_UP11(0 shared) (r),+0.390,4.23e-04,External primary melanoma replication
+Tier1_Tier2_Coupling,CPTAC-CM,78,Axis1(12g) vs DS_Synapse(6g) (r),+0.625,9.30e-10,External primary melanoma replication
+Tier1_Tier2_Coupling,CPTAC-CM,12,MITC vs Hot co-activation (>med Both TA+Pol),9/12 (75.0%) vs 5/27 (18.5%),1.26e-03,External primary replication
+Tier1_Tier2_Coupling,ICI_All_N305,305,TwoAxis(20g) vs DS_Polarity(17g) (r),+0.751,1.44e-56,Pre-treatment ICI coupling
+Tier1_Tier2_Coupling,ICI_All_N305,305,TwoAxis(20g) vs DS_UP11(0 shared) (r),+0.492,5.76e-20,Pre-treatment ICI coupling
+Tier1_Tier2_Coupling,ICI_TcellHigh_n154,154,TwoAxis(20g) vs DS_Polarity(17g) (r),+0.719,7.72e-26,Pre-treatment ICI coupling
+Tier1_Tier2_Coupling,ICI_TcellHigh_n154,154,TwoAxis(20g) vs DS_UP11(0 shared) (r),+0.548,1.80e-13,Pre-treatment ICI coupling
+Temporal_Complementarity,ICI_All_OS,304,Joint Stratified Cox (TwoAxis + DS_Polarity),TwoAxis HR 1.64 vs DS_Polarity HR 1.02,TA 2.56e-05 / DS 8.48e-01,Tier 1 Two-Axis dominates pre-treatment baseline survival
+Temporal_Complementarity,ICI_TcellHigh_PFS,115,Joint Stratified Cox (TwoAxis + DS_Polarity),TwoAxis HR 2.09 vs DS_Polarity HR 0.72,TA 2.58e-04 / DS 8.09e-02,Tier 1 Two-Axis dominates pre-treatment baseline survival
+Regimen_Dilution_Bridge,TcellHigh_All5_n152,152,TwoAxis Binary RECIST NR AUROC,0.552,0.2711,Pooling CTLA-4/combo dilutes anti-PD-1 monotherapy RECIST AUROC
+Regimen_Dilution_Bridge,TcellHigh_AntiPD1_Mono_n115,115,TwoAxis Binary RECIST NR AUROC,0.602,0.0602,Pooling CTLA-4/combo dilutes anti-PD-1 monotherapy RECIST AUROC
+Regimen_Dilution_Bridge,TcellHigh_NonPD1Mono_n37,37,TwoAxis Binary RECIST NR AUROC,0.421,0.4207,Pooling CTLA-4/combo dilutes anti-PD-1 monotherapy RECIST AUROC

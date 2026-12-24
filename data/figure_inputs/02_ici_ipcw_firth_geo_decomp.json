@@ -1,6 +1,16 @@
 {
   "metadata": {
+    "script": "<raw_cache>",
+    "timestamp": "2026-12-20T08:59:33",
+    "runtime_seconds": 228.48,
     "rng_seed": 20260420,
+    "inputs": {
+      "ici_csv": "<raw_cache>",
+      "gide_long_csv": "<raw_cache>",
+      "geo_dir": "<raw_cache>",
+      "dx_csv": "<raw_cache>",
+      "cp_csv": "<raw_cache>"
+    },
     "covariate_definitions": {
       "baseline_3marker": [
         "z_CD274",
@@ -13553,13 +13563,13 @@
           "p": 0.21299371220723848
         }
       },
-      "cross_verify_audit": {
+      "round4_techcheck_cross_verify": {
         "meta_3cov_wald_RE_HR": 3.569400082144118,
         "meta_4cov_wald_RE_HR": 3.541465804780105
       }
     },
     "tcga_dx_mhc1_apm_reconciliation": {
-      "canonical_n237_recomputed": {
+      "canonical_round3_n237_recomputed": {
         "n": 237,
         "covs": [
           "SIG_IFNG_STAT1",
@@ -13572,7 +13582,7 @@
         "d_mitc_vs_cold": -0.06746911624960406,
         "p_mitc_vs_cold": 0.5491187142057382
       },
-      "canonical_n231_purity_ptprc_recomputed": {
+      "canonical_round3_n231_purity_ptprc_recomputed": {
         "n": 231,
         "covs": [
           "SIG_IFNG_STAT1",
@@ -13627,7 +13637,7 @@
         "d_mitc_vs_cold": -0.19567099567099566,
         "p_mitc_vs_cold": 0.11099671767653671
       },
-      "star_json_ref_DX": {
+      "round3_json_ref_DX": {
         "n": 237,
         "r2": 0.6447250487035494,
         "d_mitc_vs_hot": 0.0,
@@ -13671,7 +13681,7 @@
           "p_mitc_vs_cold": 0.6575116800728452
         }
       },
-      "star_json_ref_CPTAC": {
+      "round3_json_ref_CPTAC": {
         "n": 78,
         "r2": 0.8256128885146723,
         "d_mitc_vs_hot": 0.06790123456790131,
@@ -13709,7 +13719,7 @@
           "p_mitc_vs_cold": 0.7036760597779689
         }
       },
-      "baseline_json_ref_DX_n209": {
+      "round2_json_ref_DX_n209": {
         "n": 209,
         "r2_ifng_stat1_scyt": 0.7565503327217477,
         "resid_mitc_vs_hot_d": -0.037878787878787845,
@@ -13743,7 +13753,7 @@
           }
         }
       },
-      "baseline_json_ref_CPTAC_n78": {
+      "round2_json_ref_CPTAC_n78": {
         "n": 78,
         "r2_ifng_stat1_scyt": 0.8837417295948106,
         "resid_mitc_vs_hot_d": 0.07407407407407418,

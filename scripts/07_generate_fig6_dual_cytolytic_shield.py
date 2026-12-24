@@ -257,10 +257,11 @@ axC.set_ylabel("Dual Cytolytic Shield score (z-score)")
 axC.set_title("C. Selection in Pure Melanoma Cells (GSE115978)", loc="left", pad=8)
 ymax = max(np.percentile(naive_v, 99.5), np.percentile(post_v, 99.5))
 ymin = min(np.percentile(naive_v, 0.5), np.percentile(post_v, 0.5))
-axC.set_ylim(ymin - 0.65, ymax + 1.65)
-axC.plot([0, 0, 1, 1], [ymax + 0.30, ymax + 0.50, ymax + 0.50, ymax + 0.30], color="#222222", lw=1.0)
-axC.text(0.5, ymax + 0.58, "Post-ICI vs. Naive cells: P = 1.95e-64\nTumors (>=10 cells, n=20): AUROC 0.792 (P=0.031; all 23: P=0.077)",
-         ha="center", va="bottom", fontsize=6.35, fontweight="bold", color="#111111")
+axC.set_xlim(-0.58, 1.58)
+axC.set_ylim(ymin - 0.65, ymax + 1.90)
+axC.plot([0, 0, 1, 1], [ymax + 0.35, ymax + 0.55, ymax + 0.55, ymax + 0.35], color="#222222", lw=1.0)
+axC.text(0.5, ymax + 0.65, "Post-ICI vs. Naive cells: MW P = 1.95e-64 (Welch P = 3.9e-69)\nTumors (>=10 cells, n=20): AUROC 0.792 (P=0.031; all 23: P=0.077)",
+         ha="center", va="bottom", fontsize=5.85, fontweight="bold", color="#111111")
 axC.text(0.03, 0.03, "Pure cancer cells (zero immune RNA)\nLayer 1 vs. Layer 2 within cells:\nr = 0.294 (P = 1.81e-41; 13g DD r = 0.211)",
          transform=axC.transAxes, ha="left", va="bottom", fontsize=6.4,
          bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#CCCCCC", alpha=0.93))
@@ -443,15 +444,17 @@ axF2.set_xticks([0, 1])
 axF2.set_xticklabels([
     f"Responders\n(n = {len(d_r)}, med = {np.median(d_r):+.2f})",
     f"Non-Responders\n(n = {len(d_nr)}, med = {np.median(d_nr):+.2f})"
-], fontsize=7.4)
+], fontsize=7.3)
+axF2.set_xlabel("Riaz paired biopsies (n = 42)", fontsize=7.0, labelpad=3)
 axF2.set_ylabel("On-Therapy Shift\nLayer 1 Silencing (z)")
 ymax2 = max(np.max(d_r), np.max(d_nr))
 ymin2 = min(np.min(d_r), np.min(d_nr))
-axF2.set_ylim(ymin2 - 0.35, ymax2 + 1.55)
-axF2.plot([0, 0, 1, 1], [ymax2 + 0.18, ymax2 + 0.34, ymax2 + 0.34, ymax2 + 0.18], color="#222222", lw=0.95)
-axF2.text(0.5, ymax2 + 0.40,
-          "Riaz paired shift AUROC = 0.875 (Firth adj. OR = 6.28, P = 0.043)\nPooled 58-patient clustered shift AUROC = 0.796 (OR = 3.64, P = 0.033)",
-          ha="center", va="bottom", fontsize=6.15, fontweight="bold", color=C_NR)
+axF2.set_xlim(-0.58, 1.58)
+axF2.set_ylim(ymin2 - 0.35, ymax2 + 1.85)
+axF2.plot([0, 0, 1, 1], [ymax2 + 0.22, ymax2 + 0.38, ymax2 + 0.38, ymax2 + 0.22], color="#222222", lw=0.95)
+axF2.text(0.5, ymax2 + 0.46,
+          "Riaz paired shift AUROC = 0.875 (Firth adj. OR = 6.28, P = 0.043)\nPooled n = 58 clustered shift AUROC = 0.796 (OR = 3.64, P = 0.033)",
+          ha="center", va="bottom", fontsize=5.65, fontweight="bold", color=C_NR)
 axF2.spines["top"].set_visible(False)
 axF2.spines["right"].set_visible(False)
 

@@ -6307,7 +6307,7 @@
         "feature": "spot_cDC1"
       }
     ],
-    "tgfb_caf_origin": {
+    "wave2_tgfb_caf_origin": {
       "ten_gate_scorecard": {
         "G1_cz_MH_cross_cohort": false,
         "G2_cz_MC_equal_purity": false,

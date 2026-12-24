@@ -1,4 +1,5 @@
 {
+  "agent": "Wave 2 Agent A (Cross-Omic Integrator & Causal Stress-Tester)",
   "cohorts": {
     "tcga_dx_n": 237,
     "tcga_dx_quadrants": {
@@ -50,7 +51,7 @@
       "MITC": 3.783663034439087
     },
     "cptac_mitc_minus_cold_median_offset": 0.47631025314331055,
-    "raw_mitc_specific_dx_cp_count": 3511,
+    "agent1_raw_mitc_specific_dx_cp_count": 3511,
     "sample_centered_4way_mitc_specific_count": 3077,
     "raw_to_cz_survivors": 1981,
     "raw_eliminated_as_offset_artifact": 1530
@@ -447,7 +448,7 @@
       }
     ]
   },
-  "external_annotations_verified": {
+  "agent3_external_annotations_verified": {
     "reactome_rppa_top1": {
       "stId": "R-HSA-9818027",
       "name": "NFE2L2 regulating anti-oxidant/detoxification enzymes",
@@ -1061,7 +1062,7 @@
     },
     {
       "axis": "A3_Axis2_Epigenetic_NFKB2_RELB_CFI_DOK2_SLC25A15",
-      "category": "ProteoEpigenetic_Axis",
+      "category": "Agent3_ProteoEpigenetic_Axis",
       "gates_passed": 6,
       "cz_meta3_mh_z": 5.782243373293278,
       "cz_meta3_mc_z": 2.9944807722374467,
@@ -1176,7 +1177,7 @@
     },
     {
       "axis": "A3_Axis3b_7q31_SAMTOR_TMEM168_mTORC1",
-      "category": "ProteoEpigenetic_Axis",
+      "category": "Agent3_ProteoEpigenetic_Axis",
       "gates_passed": 5,
       "cz_meta3_mh_z": 3.8824434746796808,
       "cz_meta3_mc_z": 3.225080712163063,
@@ -1199,7 +1200,7 @@
     },
     {
       "axis": "A3_Axis3_Combined_SOCE_7q31_SAMTOR",
-      "category": "ProteoEpigenetic_Axis",
+      "category": "Agent3_ProteoEpigenetic_Axis",
       "gates_passed": 5,
       "cz_meta3_mh_z": 3.177382108269909,
       "cz_meta3_mc_z": 2.7253841996699952,
@@ -1268,7 +1269,7 @@
     },
     {
       "axis": "A3_Axis1_CUL3_NRF2_ACSL1_WTAP",
-      "category": "ProteoEpigenetic_Axis",
+      "category": "Agent3_ProteoEpigenetic_Axis",
       "gates_passed": 2,
       "cz_meta3_mh_z": 0.8784709390674992,
       "cz_meta3_mc_z": 4.423671790561678,
@@ -1314,7 +1315,7 @@
     },
     {
       "axis": "A3_Axis4_EphA2_DDR1_HES1",
-      "category": "ProteoEpigenetic_Axis",
+      "category": "Agent3_ProteoEpigenetic_Axis",
       "gates_passed": 2,
       "cz_meta3_mh_z": 1.8342378226192064,
       "cz_meta3_mc_z": -0.4515396381073979,
@@ -1360,7 +1361,7 @@
     },
     {
       "axis": "A3_Axis3a_SOCE_STIM2_ORAI2_NFATC1",
-      "category": "ProteoEpigenetic_Axis",
+      "category": "Agent3_ProteoEpigenetic_Axis",
       "gates_passed": 1,
       "cz_meta3_mh_z": 1.952831301973212,
       "cz_meta3_mc_z": 1.2255826633913365,

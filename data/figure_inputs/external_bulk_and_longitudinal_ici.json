@@ -167,7 +167,19 @@
           "n_paired_patients": 7
         }
       ]
-    }
+    },
+    "deliverable_csvs": [
+      "per_patient_csvs/ici_5cohorts_N305_full114genes_twoaxis20_scores.csv",
+      "per_patient_csvs/longitudinal_Auslander2018_GSE115821_n37_scores.csv",
+      "per_patient_csvs/longitudinal_Gide2019_cBioPortal_n91_scores.csv",
+      "per_patient_csvs/longitudinal_Riaz2017_GSE91061_n109_scores.csv",
+      "per_patient_csvs/longitudinal_Riaz2017_cBioPortal_n107_scores.csv",
+      "per_patient_csvs/untreated_GSE19234_uniq38_twoaxis_scores.csv",
+      "per_patient_csvs/untreated_GSE22153_twoaxis_scores.csv",
+      "per_patient_csvs/untreated_GSE22154_twoaxis_scores.csv",
+      "per_patient_csvs/untreated_GSE54467_twoaxis_scores.csv",
+      "per_patient_csvs/untreated_GSE65904_twoaxis_scores.csv"
+    ]
   },
   "part1_independent_untreated_melanoma": {
     "cohorts": {

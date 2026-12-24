@@ -37,3 +37,4 @@ Exact Statistical Backend Attribution:
   - Standard Cox, left-truncated Cox, proportional-hazards (cox.zph), DSS, and Fine-Gray competing-risks models (with patient-clustered robust SE via finegray() + coxph(id=...)): R survival 3.8.12.
   - Firth penalized partial-likelihood Cox regression with profile penalized-likelihood 95% CIs and pLRT: exact Heinze-Schemper (2001) Jeffreys-prior Newton-Raphson / BFGS solver implemented in Python (scipy.optimize + numpy; 03_multimodal_survival_and_mechanisms.py).
   - Multiple imputation (m = 20 chained equations with Rubin's pooling rules): Python scikit-learn 1.9.1 IterativeImputer / BayesianRidge + CoxPHFitter (04_purity_dnam_competing_risks_audit.py).
+  - Clean two-trial PFS audit (Gide 2019 PFS exclusion), three-stratum melanoma lineage Cox models, TIDE (tidepy), and Bagaev MFP benchmarking: Python 3.12 (lifelines 0.30.3, scipy 1.18.1, tidepy; 09_clean_pfs_and_lineage_audit.py).

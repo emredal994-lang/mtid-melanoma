@@ -1,5 +1,7 @@
 {
   "metadata": {
+    "script": "<raw_cache>",
+    "runtime_sec": 79.79,
     "dx_axis_reproducibility": {
       "r_Axis1": 0.9970038628690617,
       "r_Axis2": 1.0
@@ -280,6 +282,13 @@
         "mean_Axis2_Mal4_noncore": 0.0951518980426093,
         "mean_Axis2_8_core": 0.23238777630256163
       }
+    ],
+    "csv_deliverables": [
+      "<raw_cache>",
+      "<raw_cache>",
+      "<raw_cache>",
+      "<raw_cache>",
+      "<raw_cache>"
     ]
   },
   "synthesis1_mufa_pufa_ferroptosis": {

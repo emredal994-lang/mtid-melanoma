@@ -52,7 +52,7 @@ ASSETS.mkdir(parents=True, exist_ok=True)
 DATA = ROOT / "data"
 FIG_IN = DATA / "figure_inputs"
 
-# Colorblind-safe publication palette
+# Colorblind-safe Nature Clinical Oncology palette
 COL_MITC = "#C0392B"
 COL_HOT  = "#1B7F79"
 COL_CRYP = "#D9822B"
@@ -72,14 +72,15 @@ def save_pair(fig, stem: str):
 
 
 # Load verified disk files
-multiomic_conv = json.loads((FIG_IN / "multiomic_convergence_results.json").read_text())
-ext_ici = json.loads((FIG_IN / "external_bulk_and_longitudinal_ici.json").read_text())
+w2 = json.loads((FIG_IN / "multiomic_convergence_results.json").read_text())
+ext_w3 = json.loads((FIG_IN / "external_bulk_and_longitudinal_ici.json").read_text())
 ici_df = pd.read_csv(DATA / "ici_5cohorts_N305_unified_full20_benchmarks.csv")
-purity_dnam = json.loads((FIG_IN / "purity_dnam_competing_risks_results.json").read_text())
-qc_verif = json.loads((FIG_IN / "normalization_and_qc_verification.json").read_text())
-archival_dnam = json.loads((FIG_IN / "01_archival_dnam_and_grounding.json").read_text())
-ici_ipcw = json.loads((FIG_IN / "02_ici_ipcw_firth_geo_decomp.json").read_text())
-spatial_scrna = json.loads((FIG_IN / "03_complement_spatial_scrna_chain.json").read_text())
+r3 = json.loads((FIG_IN / "purity_dnam_competing_risks_results.json").read_text())
+r4 = json.loads((FIG_IN / "normalization_and_qc_verification.json").read_text())
+w4_01 = json.loads((FIG_IN / "01_archival_dnam_and_grounding.json").read_text())
+w4_02 = json.loads((FIG_IN / "02_ici_ipcw_firth_geo_decomp.json").read_text())
+w4_03 = json.loads((FIG_IN / "03_complement_spatial_scrna_chain.json").read_text())
+clean_pfs = json.loads((FIG_IN / "clean_pfs_and_revision_audit.json").read_text())
 sc_mean = pd.read_csv(DATA / "gse115978_gene_by_celltype_mean_matrix.csv").set_index("gene")
 tcga31 = pd.read_csv(DATA / "tcga_33cancer_two_axis_atlas.csv")
 
@@ -98,8 +99,8 @@ axD1 = fig.add_axes([0.565, 0.328, 0.395, 0.155])
 axD2 = fig.add_axes([0.565, 0.088, 0.395, 0.155])
 
 # Panel A: Pretrained Fixed-Weight CONCH Pathology QC & Prompt-Sensitivity Audit
-pa_dx = purity_dnam["conch_prompt_ablation"]["cohorts"]["TCGA_DX"]
-bcr = qc_verif["conch_vs_bcr"]
+pa_dx = r3["conch_prompt_ablation"]["cohorts"]["TCGA_DX"]
+bcr = r4["conch_vs_bcr"]
 qc_labels = [
     "Diagnostic TCGA: CONCH vs. CYT RNA",
     "Frozen TCGA: CONCH vs. CYT RNA",
@@ -140,7 +141,7 @@ axA.text(0.78, 0.25,
 axA.grid(axis="x", alpha=0.22, ls=":")
 
 # Panel B: Sample-Median Normalization Offset Audit across 14,070 Common Genes
-noa = multiomic_conv["normalization_offset_audit"]
+noa = w2["normalization_offset_audit"]
 quads_n = ["Concordant_Hot", "MITC", "Cryptic_Hot", "Concordant_Cold"]
 q_short = ["Hot", "MITC", "Cryptic", "Cold"]
 dx_meds = [noa["tcga_dx_mean_sample_median"][q] for q in quads_n]
@@ -162,7 +163,7 @@ axB.set_ylabel("Sample median shift vs. Cold (log2 units)")
 axB.set_title("B. Global Offset Purging Across 14,070 Genes", loc="left", pad=8)
 axB.text(0.98, 0.96,
          f"CPTAC MITC - Cold offset: +{noa['cptac_mitc_minus_cold_median_offset']:.3f} log2\n"
-         f"Raw MITC-specific genes: {noa['raw_mitc_specific_dx_cp_count']:,}\n"
+         f"Raw MITC-specific genes: {noa['agent1_raw_mitc_specific_dx_cp_count']:,}\n"
          f"Offset artifacts purged: {noa['raw_eliminated_as_offset_artifact']:,}\n"
          f"Centered hits (incl. 1,096 new): {noa['sample_centered_4way_mitc_specific_count']:,}",
          transform=axB.transAxes, ha="right", va="top", fontsize=6.85, color="#1B2631",
@@ -170,14 +171,21 @@ axB.text(0.98, 0.96,
 axB.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#D5D8DC", fontsize=6.8)
 axB.grid(axis="y", alpha=0.22, ls=":")
 
-# Panel C: Per-Cohort Pre-Treatment Melanoma ICI Forest Plot
-p2a = ext_ici["part2A_full_transcriptome_5cohort_ici"]
+# Panel C: Per-Cohort Pre-Treatment Melanoma ICI Forest Plot (5-Trial OS, Clean 2-Trial PFS)
+p2a = ext_w3["part2A_full_transcriptome_5cohort_ici"]
 pcf = p2a["per_cohort_Full20_adjCD8"]
 ici_all_os = p2a["pooled_5cohort_models"]["TwoAxis_Full20"]["all_adj_cd8cd3"]["os"]
-ici_all_pfs = p2a["pooled_5cohort_models"]["TwoAxis_Full20"]["all_adj_cd8cd3"]["pfs"]
 ici_all_orr = p2a["pooled_5cohort_models"]["TwoAxis_Full20"]["all_adj_cd8cd3"]["orr"]
-va_w4 = ici_ipcw["upgrade3_pd1_specificity_subgroups_and_ph"]["regimen_and_sensitivity"]["Anti_CTLA4_Mono_VanAllen"]["All"]["OS"]
+va_w4 = w4_02["upgrade3_pd1_specificity_subgroups_and_ph"]["regimen_and_sensitivity"]["Anti_CTLA4_Mono_VanAllen"]["All"]["OS"]
 va_os_rec = {"HR": va_w4["cd8adj_HR"], "ci_lo": va_w4["cd8adj_CI"][0], "ci_hi": va_w4["cd8adj_CI"][1], "p": va_w4["cd8adj_p"]}
+
+cp_liu = clean_pfs["clean_pfs_per_trial"]["Liu_2019"]
+cp_va  = clean_pfs["clean_pfs_per_trial"]["VanAllen_2015"]
+cp_all = clean_pfs["clean_pfs_all_n156"]["cox_cd8adj"]
+liu_pfs_rec = {"HR": cp_liu["hr"], "ci_lo": cp_liu["ci_lo"], "ci_hi": cp_liu["ci_hi"], "p": cp_liu["p"]}
+va_pfs_rec  = {"HR": cp_va["hr"],  "ci_lo": cp_va["ci_lo"],  "ci_hi": cp_va["ci_hi"],  "p": cp_va["p"]}
+pool_pfs_rec = {"HR": cp_all["hr"], "ci_lo": cp_all["ci_lo"], "ci_hi": cp_all["ci_hi"], "p": cp_all["p"]}
+
 f_rows = [
     ("Liu 2019 OS (n=116, 59d)",       pcf["Liu_2019"]["os"],       COL_BLUE, False),
     ("Gide 2019 OS (n=73, 29d)",       pcf["Gide_2019"]["os"],      COL_BLUE, False),
@@ -185,14 +193,13 @@ f_rows = [
     ("Van Allen 2015 OS (n=40, 27d)",  va_os_rec,                   COL_BLUE, False),
     ("Hugo 2016 OS (n=24, 11d)",       pcf["Hugo_2016"]["os"],      COL_BLUE, False),
     ("Pooled 5-Trial OS (N=304)",      ici_all_os,                  COL_MITC, True),
-    ("Liu 2019 PFS (n=116, 82e)",      pcf["Liu_2019"]["pfs"],      COL_HOT,  False),
-    ("Gide 2019 PFS (n=73, 22e)",      pcf["Gide_2019"]["pfs"],     COL_HOT,  False),
-    ("Van Allen 2015 PFS (n=40, 35e)", pcf["VanAllen_2015"]["pfs"], COL_HOT,  False),
-    ("Pooled 3-Trial PFS (N=229)",     ici_all_pfs,                 COL_MITC, True),
+    ("Liu 2019 PFS (n=116, 82e)",      liu_pfs_rec,                 COL_HOT,  False),
+    ("Van Allen 2015 PFS (n=40, 35e)", va_pfs_rec,                  COL_HOT,  False),
+    ("Pooled 2-Trial PFS (N=156)*",    pool_pfs_rec,                COL_MITC, True),
 ]
 y_fc = np.arange(len(f_rows))[::-1]
 axC.axvline(1.0, ls="--", color="#2C3E50", lw=1.0)
-axC.axhline(3.5, color="#2C3E50", ls=":", lw=0.9)
+axC.axhline(2.5, color="#2C3E50", ls=":", lw=0.9)
 for y, (lbl, rec, col, is_p) in zip(y_fc, f_rows):
     hr, lo, hi, p = rec["HR"], rec["ci_lo"], rec["ci_hi"], rec["p"]
     axC.plot([lo, hi], [y, y], color=col, lw=2.1 if is_p else 1.4)
@@ -209,11 +216,13 @@ axC.xaxis.set_minor_formatter(mticker.NullFormatter())
 axC.set_yticks(y_fc)
 axC.set_yticklabels([r[0] for r in f_rows], fontsize=7.2)
 axC.set_xlabel("CD8A/CD3D-adjusted HR per SD (log scale)")
-fig.text(0.052, 0.494, "C. Unified 20-Gene Per-Trial Concordance (5/5 OS, 3/3 PFS)",
+fig.text(axA.get_position().x0, axD1.get_position().y1 + 0.010, "C. Unified 20-Gene Per-Trial Concordance (5/5 OS, Clean 2-Trial PFS)",
          fontsize=9.3, fontweight="bold", color="#1B2631", ha="left", va="bottom")
+axC.text(0.0, -0.155, "*Gide 2019 PFS excluded (upstream cBioPortal PFS_STATUS = 1 - DCB).",
+         transform=axC.transAxes, ha="left", va="top", fontsize=6.0, style="italic", color="#566573")
 axC.grid(axis="x", alpha=0.22, ls=":")
 
-# Panel D1 & D2: Twin Stacked All-Patient ICI KM PFS (n = 229) & OS (n = 304)
+# Panel D1 & D2: Twin Stacked All-Patient ICI KM Clean PFS (n = 156) & OS (n = 304)
 ic_tps = [0, 6, 12, 24, 36]
 def build_km_pair(df_in, tcol, ecol, scol="TwoAxis_Full20"):
     sub = df_in.dropna(subset=[tcol, ecol, scol]).copy()
@@ -234,7 +243,8 @@ def build_km_pair(df_in, tcol, ecol, scol="TwoAxis_Full20"):
         out[nm] = {"n": len(gdf), "t_curve": t_c, "s_curve": s_c, "median_months": med_m, "s12_pct": s12, "risk_table": rt}
     return out, float(lr.p_value)
 
-km_p_grp, km_p_lrp = build_km_pair(ici_df, "PFS_MONTHS", "PFS_EVENT")
+ici_pfs_clean = ici_df[ici_df["COHORT_STD"].isin(["Liu_2019", "VanAllen_2015"])].copy()
+km_p_grp, km_p_lrp = build_km_pair(ici_pfs_clean, "PFS_MONTHS", "PFS_EVENT")
 km_o_grp, km_o_lrp = build_km_pair(ici_df, "OS_MONTHS", "OS_EVENT")
 g_lo_p, g_hi_p = km_p_grp["Low"], km_p_grp["High"]
 g_lo_o, g_hi_o = km_o_grp["Low"], km_o_grp["High"]
@@ -249,7 +259,7 @@ axD1.step(g_hi_p["t_curve"], g_hi_p["s_curve"] * 100, where="post", color=COL_MI
           label=f"Two-Axis High (n={g_hi_p['n']}, med {g_hi_p['median_months']:.1f} mo)")
 axD1.set_xlim(0, 48); axD1.set_ylim(0, 105); axD1.set_xticks(ic_tps + [48])
 axD1.set_ylabel("PFS (%)")
-axD1.set_title("D. All Pre-Treatment ICI Patients (PFS n = 229, OS n = 304)", loc="left", pad=8)
+axD1.set_title("D. All Pre-Treatment ICI Patients (Clean PFS n = 156, OS n = 304)", loc="left", pad=8)
 axD1.text(46.8, 95,
           f"12-mo PFS: {g_hi_p['s12_pct']:.1f}% vs. {g_lo_p['s12_pct']:.1f}% (P = {km_p_lrp:.4f})\n"
           f"ORR (n = {ici_all_orr['n']}): {orr_hi_pct:.1f}% vs. {orr_lo_pct:.1f}% (adj. OR = {ici_all_orr['OR']:.2f}, P = {ici_all_orr['p']:.4f})",
@@ -336,7 +346,7 @@ axA.text(0.0, -0.175,
 # Panel B: 5-State CD8+ T-Cell Decomposition (GSE120575, 16,291 CD45+ cells)
 st5_map = {
     r["metric"]: r
-    for r in spatial_scrna["analysis4_gse120575_stratification_and_audit"]["stratified_R_vs_NR"]
+    for r in w4_03["analysis4_gse120575_stratification_and_audit"]["stratified_R_vs_NR"]
     if r["compartment"] == "CD8_State5_Pct" and r["stratum"] == "All_Biopsies"
 }
 order_st5 = [
@@ -369,9 +379,10 @@ axB.set_ylabel("Mean CD8+ T-cell state proportion (%)")
 axB.set_title("B. Five-State CD8+ T-Cell States (GSE120575, 48 Biopsies)", loc="left", pad=8)
 axB.text(0.03, 0.965,
          "Within-biopsy silent vs. active CD8+ licensing loss: P = 1.75e-10 (47/48)\n"
-         "Responders enrich TCF7+ quiescent (40.2% vs. 25.9%, P = 0.0085);\n"
-         "Non-responders enrich HAVCR2+ exhausted (21.2% vs. 9.9%, P = 0.0177)",
-         transform=axB.transAxes, va="top", ha="left", fontsize=6.05, color="#1B2631",
+         "Responders enrich TCF7+ (40.2% vs. 25.9%, P = 0.0085) & non-exhausted\n"
+         "unlicensed CD8+ (15.8% vs. 7.4%, P = 0.0008; lowest lic. score 4.85 vs. 8.78);\n"
+         "Non-responders shift to HAVCR2+ exhausted (21.2% vs. 9.9%, P = 0.0177)",
+         transform=axB.transAxes, va="top", ha="left", fontsize=5.65, color="#1B2631",
          bbox=dict(boxstyle="round,pad=0.20", fc="#FEF9E7", ec=COL_CRYP, lw=0.85))
 axB.legend(loc="upper center", bbox_to_anchor=(0.5, -0.165), ncol=2, frameon=True, facecolor="white", edgecolor="#D5D8DC", fontsize=6.9)
 axB.grid(axis="y", alpha=0.22, ls=":")
@@ -396,14 +407,14 @@ skcm_idx = int(t31.index[t31["cancer_type"] == "SKCM"][0])
 skcm_r1 = float(t31.loc[skcm_idx, "partial_r_Axis1_CYTresid"])
 skcm_r2 = float(t31.loc[skcm_idx, "partial_r_Axis2_CYTresid"])
 axC.annotate(f"SKCM\nAxis 1 r = {skcm_r1:.3f}\nP = 3.4e-13", xy=(skcm_idx - w_p/2, skcm_r1),
-             xytext=(skcm_idx + 2.5, skcm_r1 - 0.16),
-             fontsize=6.5, fontweight="bold", color=COL_MITC,
+             xytext=(skcm_idx - 2.6, -0.60),
+             fontsize=6.3, fontweight="bold", color=COL_MITC,
              arrowprops=dict(arrowstyle="->", color=COL_MITC, lw=1.0),
              bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=COL_MITC, lw=0.8))
 
 axC.set_xticks(x_p)
 axC.set_xticklabels(t31["cancer_type"].values, rotation=60, ha="right", fontsize=6.2, fontweight="bold")
-axC.set_ylim(-0.85, 0.48)
+axC.set_ylim(-0.86, 0.42)
 axC.set_ylabel("Partial r with CYT residual | CD8/CD3")
 axC.set_title(f"C. Cross-Cancer Axis 1 Conservation vs. Contextual Axis 2 ({n_qual_tumors:,} Tumors)", loc="left", pad=8)
 leg_c = [
@@ -411,36 +422,37 @@ leg_c = [
     mpatches.Patch(color=COL_BLUE,  label=f"Axis 2 vs. CYT | CD8/CD3 ({n_a2_neg} neg., {n_a2_pos} pos. FDR<0.05)"),
     mpatches.Patch(color=COL_PURP,  label=f"SKCM Axis 2 bulk (r = {skcm_r2:.3f}, NS; ICI-specific)"),
 ]
-axC.legend(handles=leg_c, loc="upper left", frameon=True, facecolor="white", edgecolor="#D5D8DC", fontsize=5.95)
+axC.legend(handles=leg_c, loc="lower right", bbox_to_anchor=(0.992, 0.025), frameon=True, facecolor="white", framealpha=0.96, edgecolor="#D5D8DC", fontsize=5.75)
 axC.grid(axis="y", alpha=0.2, ls=":")
 
-# Panel D: Uno IPCW 12-Month PFS Decision Curve in T-cell-Infiltrated ICI (n = 115)
-ipcw_tp = ici_ipcw["upgrade1_ipcw_reclassification_and_dca"]["Tcell_pos"]["PFS_12m"]["biomarker_only_pooled_baseline"]
-dca_ipcw = ipcw_tp["dca"]
-pts_b = sorted(float(k) for k in dca_ipcw.keys() if 0.15 <= float(k) <= 0.80)
-nb_all_b  = [dca_ipcw[f"{p:.2f}"]["NB_all_ipcw"]  for p in pts_b]
-nb_base_b = [dca_ipcw[f"{p:.2f}"]["NB_base_ipcw"] for p in pts_b]
-nb_full_b = [dca_ipcw[f"{p:.2f}"]["NB_full_ipcw"] for p in pts_b]
+# Panel D: Exploratory Uno IPCW 12-Month PFS Decision Curve in Clean T-cell-Infiltrated ICI (n = 78)
+ipcw_c = clean_pfs["clean_pfs_ipcw_12m_th_n78"]
+dca_c = ipcw_c["dca"]
+pts_b = sorted(float(k) for k in dca_c.keys() if 0.15 <= float(k) <= 0.80)
+nb_all_b  = [dca_c[f"{p:.2f}"]["nb_all"]  for p in pts_b]
+nb_base_b = [dca_c[f"{p:.2f}"]["nb_base"] for p in pts_b]
+nb_full_b = [dca_c[f"{p:.2f}"]["nb_full"] for p in pts_b]
 
 axD.plot(pts_b, nb_all_b,  color=COL_GRAY, ls=":",  lw=1.3, label="Escalate all T-cell-rich patients")
 axD.axhline(0, color="#2C3E50", ls="-", lw=0.9, label="Treat none (monotherapy all)")
 axD.plot(pts_b, nb_base_b, color=COL_BLUE, ls="--", lw=1.8, marker="s", markersize=3.8, label="Baseline (CD8 + PD-L1 + GEP)")
 axD.plot(pts_b, nb_full_b, color=COL_MITC, ls="-",  lw=2.3, marker="o", markersize=4.5, label="Baseline + Two-Axis 20-Gene")
 axD.fill_between(pts_b, nb_base_b, nb_full_b, where=np.array(nb_full_b) >= np.array(nb_base_b), color=COL_MITC, alpha=0.14)
-axD.set_xlim(0.14, 0.82); axD.set_ylim(-0.08, 0.46)
+axD.set_xlim(0.14, 0.835); axD.set_ylim(-0.08, 0.60)
 axD.set_xlabel("12-month progression risk threshold probability (pt)")
 axD.set_ylabel("Uno IPCW clinical net benefit")
-axD.set_title("D. Clinical Utility Decision Curve (T-Cell-Rich ICI PFS, n = 115)", loc="left", pad=8)
-ext_ts = archival_dnam["analysis1_archival_dnam_validation_and_cv"]["external_block_ts_nonoverlap_n68"]["clin4_mv_os"]
-dnb_mid = [dca_ipcw[f"{p:.2f}"]["dNB_ipcw"] for p in [0.40, 0.45, 0.50, 0.55, 0.60, 0.65]]
-axD.text(0.97, 0.96,
-         f"Uno IPCW 12-mo PFS (n = {ipcw_tp['n_total']}, IPCW-weighted):\n"
-         f"AUC: {ipcw_tp['auc_base']:.3f} -> {ipcw_tp['auc_full']:.3f} (P = {ipcw_tp['bootstrap']['d_auc']['boot_p']:.3f})\n"
-         f"cNRI: {ipcw_tp['cNRI']:+.3f} (P = {ipcw_tp['bootstrap']['cNRI']['boot_p']:.3f}); IDI: {ipcw_tp['IDI']:+.3f} (P = {ipcw_tp['bootstrap']['IDI']['boot_p']:.3f})\n"
-         f"ICI PFS delta NB (pt 0.40-0.65): {min(dnb_mid):+.3f} to {max(dnb_mid):+.3f}\n"
-         f"Locked Frozen 6-DNAm (n = {ext_ts['n']}): aHR = {ext_ts['hr']:.2f}, 5-yr RMST -9.8 mo (P = 0.038)",
-         transform=axD.transAxes, ha="right", va="top", fontsize=5.95, color="#1B2631",
-         bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=COL_MITC, alpha=0.94, lw=0.85))
+axD.set_title("D. Exploratory Decision Curve (Clean T-Cell-Rich ICI PFS, n = 78)", loc="left", pad=8)
+dnb_mid = [dca_c[f"{p:.2f}"]["dnb"] for p in [0.30, 0.40, 0.50, 0.60, 0.70]]
+pk50 = dca_c["0.50"]
+idi_p_str = "P < 0.002" if ipcw_c["idi_boot_p"] == 0 else f"P = {ipcw_c['idi_boot_p']:.3f}"
+axD.text(0.975, 0.965,
+         f"Clean 2-trial Uno IPCW 12-mo PFS (n = {ipcw_c['n']}, 500 boots):\n"
+         f"AUC: {ipcw_c['auc_base']:.3f} -> {ipcw_c['auc_full']:.3f} (dAUC {ipcw_c['dauc']:+.3f}, P = {ipcw_c['dauc_boot_p']:.3f})\n"
+         f"cNRI: {ipcw_c['cnri']:+.3f} (P = {ipcw_c['cnri_boot_p']:.3f}); IDI: {ipcw_c['idi']:+.3f} ({idi_p_str})\n"
+         f"Exploratory dNB (pt 0.30-0.70): {min(dnb_mid):+.3f} to {max(dnb_mid):+.3f}\n"
+         f"Peak pt=0.50: {pk50['dnb']:+.3f} (95% CI {pk50['dnb_ci'][0]:+.3f} to {pk50['dnb_ci'][1]:+.3f}; CIs cross 0)",
+         transform=axD.transAxes, ha="right", va="top", fontsize=5.55, color="#1B2631",
+         bbox=dict(boxstyle="round,pad=0.20", fc="white", ec=COL_MITC, alpha=0.94, lw=0.85))
 axD.legend(loc="upper center", bbox_to_anchor=(0.50, -0.185), ncol=2, frameon=True,
            facecolor="white", edgecolor="#D5D8DC", fontsize=6.25, columnspacing=1.0)
 axD.grid(alpha=0.22, ls=":")
