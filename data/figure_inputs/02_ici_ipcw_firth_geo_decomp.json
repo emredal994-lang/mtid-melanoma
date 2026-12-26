@@ -1,15 +1,15 @@
 {
   "metadata": {
-    "script": "<raw_cache>",
+    "script": "/home/sandbox/workspace/scratch/44f7b4b3-42b5-42b5-aa8f-85e0771e7578/wave4_upgrades/02_ici_ipcw_firth_geo_decomp.py",
     "timestamp": "2026-12-20T08:59:33",
     "runtime_seconds": 228.48,
     "rng_seed": 20260420,
     "inputs": {
-      "ici_csv": "<raw_cache>",
-      "gide_long_csv": "<raw_cache>",
-      "geo_dir": "<raw_cache>",
-      "dx_csv": "<raw_cache>",
-      "cp_csv": "<raw_cache>"
+      "ici_csv": "/home/sandbox/workspace/scratch/44f7b4b3-42b5-42b5-aa8f-85e0771e7578/mech_discovery/wave3_cisreg_clinical_translation/ici_5cohorts_N305_unified_full20_benchmarks.csv",
+      "gide_long_csv": "/home/sandbox/workspace/scratch/44f7b4b3-42b5-42b5-aa8f-85e0771e7578/mech_discovery/wave3_external_and_scrna/per_patient_csvs/longitudinal_Gide2019_cBioPortal_n91_scores.csv",
+      "geo_dir": "/home/sandbox/workspace/scratch/44f7b4b3-42b5-42b5-aa8f-85e0771e7578/mech_discovery/wave3_external_and_scrna/per_patient_csvs",
+      "dx_csv": "/home/sandbox/workspace/scratch/44f7b4b3-42b5-42b5-aa8f-85e0771e7578/rebuttal_data/dx_r3_work.csv",
+      "cp_csv": "/home/sandbox/workspace/scratch/44f7b4b3-42b5-42b5-aa8f-85e0771e7578/rebuttal_data/cp_r3_work.csv"
     },
     "covariate_definitions": {
       "baseline_3marker": [
@@ -13788,5 +13788,6 @@
         }
       }
     }
-  }
+  },
+  "_audit_pfs_quarantine_notice": "Legacy 3-trial PFS blocks (N=229 / n=115) in this historical archive included Gide_2019 proxy events (derived from OS/non-progression proxies rather than adjudicated progression dates) and are EXCLUDED from the manuscript. Authoritative clean 2-trial PFS (Liu_2019 + VanAllen_2015, N=156 / n=78) resides in data/figure_inputs/clean_pfs_and_revision_audit.json and data/ici_clean_pfs_and_lineage_audit.csv."
 }

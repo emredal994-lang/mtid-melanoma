@@ -24,7 +24,7 @@ Tier1_Tier2_Coupling,ICI_All_N305,305,TwoAxis(20g) vs DS_UP11(0 shared) (r),+0.4
 Tier1_Tier2_Coupling,ICI_TcellHigh_n154,154,TwoAxis(20g) vs DS_Polarity(17g) (r),+0.719,7.72e-26,Pre-treatment ICI coupling
 Tier1_Tier2_Coupling,ICI_TcellHigh_n154,154,TwoAxis(20g) vs DS_UP11(0 shared) (r),+0.548,1.80e-13,Pre-treatment ICI coupling
 Temporal_Complementarity,ICI_All_OS,304,Joint Stratified Cox (TwoAxis + DS_Polarity),TwoAxis HR 1.64 vs DS_Polarity HR 1.02,TA 2.56e-05 / DS 8.48e-01,Tier 1 Two-Axis dominates pre-treatment baseline survival
-Temporal_Complementarity,ICI_TcellHigh_PFS,115,Joint Stratified Cox (TwoAxis + DS_Polarity),TwoAxis HR 2.09 vs DS_Polarity HR 0.72,TA 2.58e-04 / DS 8.09e-02,Tier 1 Two-Axis dominates pre-treatment baseline survival
+Temporal_Complementarity,ICI_TcellHigh_Clean2Trial_PFS,78,Joint Stratified Cox (TwoAxis + DS_Polarity),TwoAxis HR 2.37 vs DS_Polarity HR 0.64,TA 2.66e-04 / DS 3.07e-02,Tier 1 Two-Axis dominates pre-treatment baseline survival
 Regimen_Dilution_Bridge,TcellHigh_All5_n152,152,TwoAxis Binary RECIST NR AUROC,0.552,0.2711,Pooling CTLA-4/combo dilutes anti-PD-1 monotherapy RECIST AUROC
 Regimen_Dilution_Bridge,TcellHigh_AntiPD1_Mono_n115,115,TwoAxis Binary RECIST NR AUROC,0.602,0.0602,Pooling CTLA-4/combo dilutes anti-PD-1 monotherapy RECIST AUROC
 Regimen_Dilution_Bridge,TcellHigh_NonPD1Mono_n37,37,TwoAxis Binary RECIST NR AUROC,0.421,0.4207,Pooling CTLA-4/combo dilutes anti-PD-1 monotherapy RECIST AUROC

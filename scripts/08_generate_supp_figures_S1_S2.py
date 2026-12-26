@@ -7,13 +7,13 @@ Streamlined 2-Figure Supplement:
   - Supplementary Figure S1 (figS1_cohort_qc_and_ici_validation):
       A. Pretrained CONCH Pathology Quality Control & Prompt-Sensitivity Audit
       B. Global Sample-Median Offset Purging Across 14,070 Genes (TCGA & CPTAC-CM)
-      C. Unified 20-Gene Per-Trial Immunotherapy Forest Plot (5/5 OS, 3/3 PFS)
-      D. All Pre-Treatment ICI Patients Kaplan-Meier PFS (n = 229) & OS (n = 304)
+      C. Unified 20-Gene Per-Trial Immunotherapy Forest Plot (5/5 OS, 2/2 audited PFS)
+      D. All Pre-Treatment ICI Patients Kaplan-Meier Audited PFS (n = 156) & OS (n = 304)
   - Supplementary Figure S2 (figS2_mechanism_pancancer_and_utility):
       A. Single-Cell Lineage Specificity Across 8 Cell Types (GSE115978, 21 genes)
-      B. Five-State CD8+ T-Cell Decomposition: Unlicensed vs. Exhausted (GSE120575)
-      C. Pan-Cancer Specificity Across 31 TCGA Solid Tumors (10,239 Tumors)
-      D. Clinical Utility Uno IPCW Decision Curve Analysis (12-Mo ICI PFS & 3-Yr Archival OS)
+      B. Five-State CD8+ T-Cell Decomposition: Unprimed vs. Exhausted (GSE120575)
+      C. Pan-Cancer Specificity Across 31 TCGA Cancers (30 Solid Tumors + AML; 10,239 Tumors)
+      D. Exploratory Uno IPCW Decision Curve Analysis (12-Mo Audited ICI PFS, n = 78)
 """
 from __future__ import annotations
 
@@ -90,7 +90,7 @@ tcga31 = pd.read_csv(DATA / "tcga_33cancer_two_axis_atlas.csv")
 # ==============================================================================
 print("[Supp Fig S1] Building Supplementary Figure S1...")
 fig = plt.figure(figsize=(15.8, 11.4))
-fig.suptitle("Cohort Quality Control, Normalization, and Five-Trial Validation", fontsize=12.6, fontweight="bold", y=0.978)
+fig.suptitle("Pathology QC, Expression Normalization, and ICI Validation", fontsize=12.6, fontweight="bold", y=0.978)
 
 axA  = fig.add_axes([0.195, 0.595, 0.275, 0.315])
 axB  = fig.add_axes([0.590, 0.595, 0.370, 0.315])
@@ -160,7 +160,7 @@ axB.set_xticks(x_n)
 axB.set_xticklabels(q_short, fontsize=8.1, fontweight="bold")
 axB.set_ylim(-0.08, 0.74)
 axB.set_ylabel("Sample median shift vs. Cold (log2 units)")
-axB.set_title("B. Global Offset Purging Across 14,070 Genes", loc="left", pad=8)
+axB.set_title("B. Removing Global Expression Baseline Shifts (14,070 Genes)", loc="left", pad=8)
 axB.text(0.98, 0.96,
          f"CPTAC MITC - Cold offset: +{noa['cptac_mitc_minus_cold_median_offset']:.3f} log2\n"
          f"Raw MITC-specific genes: {noa['agent1_raw_mitc_specific_dx_cp_count']:,}\n"
@@ -171,7 +171,7 @@ axB.text(0.98, 0.96,
 axB.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#D5D8DC", fontsize=6.8)
 axB.grid(axis="y", alpha=0.22, ls=":")
 
-# Panel C: Per-Cohort Pre-Treatment Melanoma ICI Forest Plot (5-Trial OS, Clean 2-Trial PFS)
+# Panel C: Per-Cohort Pre-Treatment Melanoma ICI Forest Plot (5-Trial OS, Audited 2-Trial PFS)
 p2a = ext_w3["part2A_full_transcriptome_5cohort_ici"]
 pcf = p2a["per_cohort_Full20_adjCD8"]
 ici_all_os = p2a["pooled_5cohort_models"]["TwoAxis_Full20"]["all_adj_cd8cd3"]["os"]
@@ -216,13 +216,13 @@ axC.xaxis.set_minor_formatter(mticker.NullFormatter())
 axC.set_yticks(y_fc)
 axC.set_yticklabels([r[0] for r in f_rows], fontsize=7.2)
 axC.set_xlabel("CD8A/CD3D-adjusted HR per SD (log scale)")
-fig.text(axA.get_position().x0, axD1.get_position().y1 + 0.010, "C. Unified 20-Gene Per-Trial Concordance (5/5 OS, Clean 2-Trial PFS)",
+fig.text(axA.get_position().x0, axD1.get_position().y1 + 0.010, "C. Unified 20-Gene Per-Trial Concordance (5/5 OS, 2-Trial PFS)",
          fontsize=9.3, fontweight="bold", color="#1B2631", ha="left", va="bottom")
 axC.text(0.0, -0.155, "*Gide 2019 PFS excluded (upstream cBioPortal PFS_STATUS = 1 - DCB).",
          transform=axC.transAxes, ha="left", va="top", fontsize=6.0, style="italic", color="#566573")
 axC.grid(axis="x", alpha=0.22, ls=":")
 
-# Panel D1 & D2: Twin Stacked All-Patient ICI KM Clean PFS (n = 156) & OS (n = 304)
+# Panel D1 & D2: Twin Stacked All-Patient ICI KM Audited PFS (n = 156) & OS (n = 304)
 ic_tps = [0, 6, 12, 24, 36]
 def build_km_pair(df_in, tcol, ecol, scol="TwoAxis_Full20"):
     sub = df_in.dropna(subset=[tcol, ecol, scol]).copy()
@@ -259,7 +259,7 @@ axD1.step(g_hi_p["t_curve"], g_hi_p["s_curve"] * 100, where="post", color=COL_MI
           label=f"Two-Axis High (n={g_hi_p['n']}, med {g_hi_p['median_months']:.1f} mo)")
 axD1.set_xlim(0, 48); axD1.set_ylim(0, 105); axD1.set_xticks(ic_tps + [48])
 axD1.set_ylabel("PFS (%)")
-axD1.set_title("D. All Pre-Treatment ICI Patients (Clean PFS n = 156, OS n = 304)", loc="left", pad=8)
+axD1.set_title("D. All Pre-Treatment ICI Patients (2-Trial PFS n = 156, OS n = 304)", loc="left", pad=8)
 axD1.text(46.8, 95,
           f"12-mo PFS: {g_hi_p['s12_pct']:.1f}% vs. {g_lo_p['s12_pct']:.1f}% (P = {km_p_lrp:.4f})\n"
           f"ORR (n = {ici_all_orr['n']}): {orr_hi_pct:.1f}% vs. {orr_lo_pct:.1f}% (adj. OR = {ici_all_orr['OR']:.2f}, P = {ici_all_orr['p']:.4f})",
@@ -302,7 +302,7 @@ save_pair(fig, "figS1_cohort_qc_and_ici_validation")
 # ==============================================================================
 print("[Supp Fig S2] Building Supplementary Figure S2...")
 fig = plt.figure(figsize=(16.2, 11.2))
-fig.suptitle("Single-Cell Mechanism, Cross-Cancer Conservation, and Clinical Utility", fontsize=12.6, fontweight="bold", y=0.978)
+fig.suptitle("Single-Cell States, Pan-Cancer, and Exploratory Utility", fontsize=12.6, fontweight="bold", y=0.978)
 
 axA = fig.add_axes([0.070, 0.575, 0.395, 0.335])
 axB = fig.add_axes([0.555, 0.575, 0.405, 0.335])
@@ -351,7 +351,7 @@ st5_map = {
 }
 order_st5 = [
     ("TCF7_Quiescent_Memory", "TCF7+\nQuiescent"),
-    ("Unlicensed_MITC_like",  "Unlicensed\nMITC-like"),
+    ("Unlicensed_MITC_like",  "Unprimed\nMITC-like"),
     ("Active_Cytolytic",      "Active\nCytolytic"),
     ("Exhausted",             "Exhausted\nHAVCR2+"),
     ("Other",                 "Other\nCD8+"),
@@ -376,11 +376,11 @@ axB.set_xticks(x_s)
 axB.set_xticklabels([l for _, l in order_st5], fontsize=7.0, fontweight="bold")
 axB.set_ylim(0, 68)
 axB.set_ylabel("Mean CD8+ T-cell state proportion (%)")
-axB.set_title("B. Five-State CD8+ T-Cell States (GSE120575, 48 Biopsies)", loc="left", pad=8)
+axB.set_title("B. Five CD8+ T-Cell States (GSE120575, 48 Biopsies)", loc="left", pad=8)
 axB.text(0.03, 0.965,
          "Within-biopsy silent vs. active CD8+ licensing loss: P = 1.75e-10 (47/48)\n"
          "Responders enrich TCF7+ (40.2% vs. 25.9%, P = 0.0085) & non-exhausted\n"
-         "unlicensed CD8+ (15.8% vs. 7.4%, P = 0.0008; lowest lic. score 4.85 vs. 8.78);\n"
+         "unprimed CD8+ (15.8% vs. 7.4%, P = 0.0008; lowest lic. score 4.85 vs. 8.78);\n"
          "Non-responders shift to HAVCR2+ exhausted (21.2% vs. 9.9%, P = 0.0177)",
          transform=axB.transAxes, va="top", ha="left", fontsize=5.65, color="#1B2631",
          bbox=dict(boxstyle="round,pad=0.20", fc="#FEF9E7", ec=COL_CRYP, lw=0.85))
@@ -441,15 +441,15 @@ axD.fill_between(pts_b, nb_base_b, nb_full_b, where=np.array(nb_full_b) >= np.ar
 axD.set_xlim(0.14, 0.835); axD.set_ylim(-0.08, 0.60)
 axD.set_xlabel("12-month progression risk threshold probability (pt)")
 axD.set_ylabel("Uno IPCW clinical net benefit")
-axD.set_title("D. Exploratory Decision Curve (Clean T-Cell-Rich ICI PFS, n = 78)", loc="left", pad=8)
-dnb_mid = [dca_c[f"{p:.2f}"]["dnb"] for p in [0.30, 0.40, 0.50, 0.60, 0.70]]
+axD.set_title("D. Exploratory Decision Curve (T-Cell-Rich 2-Trial PFS, n = 78)", loc="left", pad=8)
+dnb_mid = [dca_c[f"{p:.2f}"]["dnb"] for p in [0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60]]
 pk50 = dca_c["0.50"]
 idi_p_str = "P < 0.002" if ipcw_c["idi_boot_p"] == 0 else f"P = {ipcw_c['idi_boot_p']:.3f}"
 axD.text(0.975, 0.965,
-         f"Clean 2-trial Uno IPCW 12-mo PFS (n = {ipcw_c['n']}, 500 boots):\n"
-         f"AUC: {ipcw_c['auc_base']:.3f} -> {ipcw_c['auc_full']:.3f} (dAUC {ipcw_c['dauc']:+.3f}, P = {ipcw_c['dauc_boot_p']:.3f})\n"
+         f"2-trial Uno IPCW 12-mo PFS (n = {ipcw_c['n']}, 500 boots):\n"
+         f"AUROC: {ipcw_c['auc_base']:.3f} -> {ipcw_c['auc_full']:.3f} (dAUROC {ipcw_c['dauc']:+.3f}, P = {ipcw_c['dauc_boot_p']:.3f})\n"
          f"cNRI: {ipcw_c['cnri']:+.3f} (P = {ipcw_c['cnri_boot_p']:.3f}); IDI: {ipcw_c['idi']:+.3f} ({idi_p_str})\n"
-         f"Exploratory dNB (pt 0.30-0.70): {min(dnb_mid):+.3f} to {max(dnb_mid):+.3f}\n"
+         f"Exploratory dNB (pt 0.30-0.60): {min(dnb_mid):+.3f} to {max(dnb_mid):+.3f}\n"
          f"Peak pt=0.50: {pk50['dnb']:+.3f} (95% CI {pk50['dnb_ci'][0]:+.3f} to {pk50['dnb_ci'][1]:+.3f}; CIs cross 0)",
          transform=axD.transAxes, ha="right", va="top", fontsize=5.55, color="#1B2631",
          bbox=dict(boxstyle="round,pad=0.20", fc="white", ec=COL_MITC, alpha=0.94, lw=0.85))

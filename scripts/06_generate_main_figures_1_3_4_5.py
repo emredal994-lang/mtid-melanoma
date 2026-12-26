@@ -119,7 +119,7 @@ def draw_arrow(ax, x1, y1, x2, y2, col="#34495E", lw=1.35, style="-|>", rad=0.0)
 print("[Fig 1] Building Figure 1 (v5 biology-first)...")
 fig = plt.figure(figsize=(14.8, 9.0))
 gs = GridSpec(2, 2, height_ratios=[1.04, 1.16], width_ratios=[1.12, 1.0], hspace=0.22, wspace=0.16)
-fig.suptitle("Study Overview and Two-Axis Immune-Silence Circuit", fontsize=12.6, fontweight="bold", y=0.985)
+fig.suptitle("Study Overview and Two-Axis Immune-Evasion Circuit", fontsize=12.6, fontweight="bold", y=0.985)
 
 # Panel A: Study Scope and Multi-Layer Validation (1,177 profiles / 1,015 unique patients)
 axA = fig.add_subplot(gs[0, 0])
@@ -135,17 +135,19 @@ draw_box(axA, 0.525, 0.67, 0.463, 0.245, "Lymphocyte Presence vs. Killing Activi
          fc="#FDEDEC", ec=COL_MITC, title_c=COL_MITC, fs_t=7.3, fs_b=6.45)
 draw_arrow(axA, 0.484, 0.79, 0.518, 0.79, col=COL_BLUE)
 
-draw_box(axA, 0.012, 0.31, 0.976, 0.275, "Seven-Layer Biological Validation (Independent of T-Cell Density)",
-         "14,070 Genes Tested vs. Active Hot & Equal-Purity Cold  |  31 TCGA Cancers (10,239 tumors)\n12 Spatial Slides (32,264 spots)  |  3 Single-Cell Cohorts (23,923 unique cells)\nDNA Methylation (15,005 loci)  |  Proteomics (463 proteins)  |  Published CRISPR Screens",
+draw_box(axA, 0.012, 0.31, 0.976, 0.275, "Six-Layer Biological Validation (Independent of T-Cell Density)",
+         "14,070 Genes Tested vs. Active Hot & Equal-Purity Cold  |  31 TCGA Cancers (10,239 tumors)\n12 Spatial Slides (32,264 spots)  |  3 Single-Cell Cohorts (23,923 unique cells)\nDNA Methylation (15,005 loci)  |  Proteomics (463 proteins)",
          fc="#FEF9E7", ec=COL_CRYP, title_c="#935116", fs_t=7.4, fs_b=6.45)
 draw_arrow(axA, 0.756, 0.66, 0.756, 0.595, col=COL_MITC)
 draw_arrow(axA, 0.245, 0.66, 0.245, 0.595, col=COL_BLUE)
 
-va_pfs_1a = dr_sens["block5_longitudinal_and_regimens"]["separate_regimen_interactions"]["VanAllen_CTLA4_vs_AllMonoPD1"]["PFS"]
+va_pfs_1a = clean_pfs["clean_pfs_regimen"]["ctla4_vs_pd1_th_interaction"]
+km_pfs_1a = clean_pfs["clean_pfs_tcell_high_n78"]["km_twoaxis"]
+ax2_pfs_1a = clean_pfs["clean_pfs_tcell_high_n78"]["axis2_cd8adj"]
 f2x2_os = w4_04["synthesis4_factorial_2x2_axis1_axis2"]["factorial_survival_tables"]["ICI_AntiPD1_Mono_OS_N232"]
 ext_dnam = w4_01["analysis1_archival_dnam_validation_and_cv"]["external_block_ts_nonoverlap_n68"]["clin4_mv_os"]
 draw_box(axA, 0.012, 0.015, 0.976, 0.215, "Clinical Translation & Immunotherapy Impact (5 Trials, N = 305; 58 Paired)",
-         f"Anti-PD-1 Monotherapy (N = 232): Dual-hit mortality HR = {f2x2_os['multivariable_HRs']['Dual High/High']['HR']:.2f} (P = 3.3e-5); infiltrated PFS 4.1 vs. 38.1 mo\n"
+         f"Anti-PD-1 Monotherapy (N = 232): Dual-hit mortality HR = {f2x2_os['multivariable_HRs']['Dual High/High']['HR']:.2f} (P = 3.3e-5); infiltrated PFS {km_pfs_1a['median_high']:.1f} vs. {km_pfs_1a['median_low']:.1f} mo\n"
          f"Van Allen CTLA-4 Control vs. PD-1: PFS inter P = {va_pfs_1a['inter_p']:.3f} (Gide combo exploratory)  |  Frozen 6-DNAm HR = {ext_dnam['hr']:.2f}",
          fc="#E8F8F5", ec=COL_HOT, title_c=COL_HOT, fs_t=7.25, fs_b=6.05)
 draw_arrow(axA, 0.50, 0.30, 0.50, 0.24, col=COL_HOT)
@@ -203,10 +205,10 @@ draw_box(axC, 0.250, 0.515, 0.190, 0.275, "2. Macrophage & cDC1 Loss",
 draw_arrow(axC, 0.218, 0.6525, 0.244, 0.6525, col=COL_MITC, lw=1.45)
 
 draw_box(axC, 0.020, 0.105, 0.190, 0.285, "3. Epigenetic T-Cell Lock",
-         "DOK2 & PTPRCAP methylated\n(FDR < 0.005); NFKB2 & RNF213\nRNA depleted (P = 1.8e-10)",
-         fc="white", ec=COL_PURP, title_c=COL_PURP, fs_t=7.2, fs_b=6.25)
+         "DOK2 & PTPRCAP methylated\n(FDR < 0.005); NFKB2/RNF213 & CD8+\nlicensing lost (47/48, P = 1.8e-10)",
+         fc="white", ec=COL_PURP, title_c=COL_PURP, fs_t=7.2, fs_b=5.95)
 draw_box(axC, 0.250, 0.105, 0.190, 0.285, "4. Failed Target Execution",
-         "Loss of tumor CASP7 execution\n(RNA, cleaved protein & CRISPR)\nand TRIM25 depletion",
+         "Loss of tumor CASP7 execution\n(RNA & cleaved protein)\nand TRIM25 depletion",
          fc="white", ec=COL_PURP, title_c=COL_PURP, fs_t=7.2, fs_b=6.25)
 
 axC.plot([0.345, 0.345, 0.115], [0.506, 0.452, 0.452], color=COL_PURP, lw=1.4, zorder=2)
@@ -218,14 +220,14 @@ bg2 = FancyBboxPatch((0.544, 0.068), 0.448, 0.858, boxstyle="round,pad=0.01,roun
 axC.add_patch(bg2)
 axC.text(0.768, 0.908, "AXIS 2: Membrane, Acid-Buffer & Glycocalyx Shield (8 Genes)",
          ha="center", va="top", fontsize=8.0, fontweight="bold", color=COL_BLUE, zorder=4)
-axC.text(0.768, 0.852, "Associates with melanoma survival under T-cell attack (infiltrated ICI HR = 1.61; core 2.47x)",
+axC.text(0.768, 0.852, f"Associates with melanoma survival under T-cell attack (infiltrated ICI HR = {ax2_pfs_1a['hr']:.2f}; core 2.47x)",
          ha="center", va="top", fontsize=6.35, style="italic", color="#154360", zorder=4)
 
 draw_box(axC, 0.556, 0.515, 0.190, 0.275, "Lipid & Ferroptosis Shield",
-         "ELOVL6 & SCD5 associate with\nMUFA lipid shift; ACSL1 & NRF2\nproteins trend lower",
+         "ELOVL6 & SCD5 associate with\nMUFA lipid shift; ACSL1 & NRF2-target\n(GCLC, NQO1) proteins lower",
          fc="white", ec=COL_BLUE, title_c=COL_BLUE, fs_t=7.2, fs_b=6.25)
 draw_box(axC, 0.786, 0.515, 0.190, 0.275, "pH & One-Carbon Buffer",
-         "SLC4A7 bicarbonate buffer\n(12/12 spatial slides), SLC30A5\n(zinc) & MTHFD2L (folate)",
+         "SLC4A7 bicarbonate buffer\n(malignant core across 12 slides),\nSLC30A5 (zinc) & MTHFD2L (folate)",
          fc="white", ec=COL_BLUE, title_c=COL_BLUE, fs_t=7.2, fs_b=6.25)
 draw_arrow(axC, 0.754, 0.6525, 0.780, 0.6525, col=COL_BLUE, lw=1.4)
 
@@ -269,7 +271,7 @@ def compute_km_curve(df, tcol, ecol):
     return np.array(ts), np.array(ss), g
 
 fig = plt.figure(figsize=(15.8, 11.6))
-fig.suptitle("Poor Survival of Immune-Silent MITC Melanoma", fontsize=12.6, fontweight="bold", y=0.975)
+fig.suptitle("Reduced Survival in Immune-Silent MITC Melanoma", fontsize=12.6, fontweight="bold", y=0.975)
 
 axA = fig.add_axes([0.080, 0.610, 0.390, 0.300])
 axB = fig.add_axes([0.568, 0.610, 0.390, 0.300])
@@ -373,7 +375,7 @@ forest_rows = [
     _u_row("GSE19234_uniq38", "GSE19234 overall survival"),
     _u_row("GSE22153", "GSE22153 overall survival"),
     _u_row("GSE22154", "GSE22154 overall survival"),
-    ("3 Non-Overlapping Cohorts (N=319)",   u_meta3["HR"], u_meta3["ci_lo"], u_meta3["ci_hi"], f"P = {u_meta3['p']:.1e}", "meta_u"),
+    ("3 Non-Overlapping Cohorts (MV, N=319)", u_meta3["HR"], u_meta3["ci_lo"], u_meta3["ci_hi"], f"P = {u_meta3['p']:.1e}", "meta_u"),
     ("All 5 Untreated Cohorts (N=403)",     u_meta5["HR"], u_meta5["ci_lo"], u_meta5["ci_hi"], f"P = {u_meta5['p']:.1e}", "meta_u"),
 ]
 y_idx = np.arange(len(forest_rows))[::-1]
@@ -424,7 +426,7 @@ for p in bp2["boxes"]:
     p.set_facecolor(COL_HOT); p.set_alpha(0.85); p.set_edgecolor("#1B2631")
 axD.text(0.50, 0.968,
          "Equal tumor purity (80% vs. 81%, P = 0.33)\n"
-         "and leukocyte fraction (11.6% vs. 11.9%, P = 0.75);\n"
+         "and leukocyte fraction (11.7% vs. 11.9%, P = 0.75);\n"
          "MITC vs. Cold isolates purity-independent biology",
          transform=axD.transAxes, fontsize=6.15, color="#1B2631", fontweight="bold", ha="center", va="top",
          linespacing=1.22,
@@ -450,7 +452,7 @@ save_pair(fig, "fig3_clinical_survival_and_meta")
 print("[Fig 3] Building Figure 3 (v5 biology-first)...")
 fig = plt.figure(figsize=(15.4, 10.2))
 gs = GridSpec(2, 2, height_ratios=[1.05, 1.02], width_ratios=[1.20, 1.0], hspace=0.35, wspace=0.38)
-fig.suptitle("Multi-Omic Validation Against Canonical Pathways", fontsize=12.6, fontweight="bold", y=0.985)
+fig.suptitle("Multi-Omic Validation Against Canonical Exclusion Pathways", fontsize=12.6, fontweight="bold", y=0.985)
 
 # Panel A: Biological Validation Across 10 Independent Criteria
 axA = fig.add_subplot(gs[0, 0])
@@ -478,17 +480,21 @@ for i, (ak, _) in enumerate(axes_order):
 for i in range(len(axes_order)):
     is_canon = axes_order[i][0].startswith("Bench_")
     for j in range(10):
-        passed = mat[i, j] > 0.5
-        fc = (COL_PASS if not is_canon else "#7F8C8D") if passed else COL_FAIL
+        is_na = is_canon and j == 7
+        passed = (mat[i, j] > 0.5) and not is_na
+        fc = "#ECF0F1" if is_na else ((COL_PASS if not is_canon else "#7F8C8D") if passed else COL_FAIL)
         rect = mpatches.Rectangle((j - 0.44, len(axes_order) - 1 - i - 0.38), 0.88, 0.76,
                                   facecolor=fc, edgecolor="white", linewidth=1.2)
         axA.add_patch(rect)
-        axA.text(j, len(axes_order) - 1 - i, "PASS" if passed else "-", ha="center", va="center",
-                 fontsize=6.4, fontweight="bold" if passed else "normal",
-                 color="white" if passed else "#95A5A6")
+        cell_txt = "N/A" if is_na else ("PASS" if passed else "-")
+        cell_col = "#7F8C8D" if is_na else ("white" if passed else "#95A5A6")
+        axA.text(j, len(axes_order) - 1 - i, cell_txt, ha="center", va="center",
+                 fontsize=6.0 if is_na else 6.4, fontweight="bold" if passed else "normal",
+                 color=cell_col)
     tot = totals[i]
+    denom = 9 if is_canon else 10
     bc = COL_MITC if tot >= 9 else (COL_BLUE if tot >= 5 else COL_GRAY)
-    axA.text(10.15, len(axes_order) - 1 - i, f"{tot}/10", ha="left", va="center",
+    axA.text(10.15, len(axes_order) - 1 - i, f"{tot}/{denom}", ha="left", va="center",
              fontsize=8.2, fontweight="bold", color=bc)
 
 axA.axhline(4.5, color="#2C3E50", ls="--", lw=1.1)
@@ -550,8 +556,9 @@ leg_b3 = [
     plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#5DADE2", markersize=6, label="2 layers (791)"),
     plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=COL_MITC, markersize=6.5, label="3-4 layers (92) / Axis 1"),
     plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=COL_BLUE, markeredgecolor="k", markersize=6, label="Axis 2 shield"),
+    plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=COL_PURP, markeredgecolor="k", markersize=6, label="Dual Shield anchor"),
 ]
-axB.legend(handles=leg_b3, loc="lower right", frameon=True, facecolor="white", framealpha=0.95, edgecolor="#D5D8DC", fontsize=6.4, ncol=2)
+axB.legend(handles=leg_b3, loc="lower right", frameon=True, facecolor="white", framealpha=0.95, edgecolor="#D5D8DC", fontsize=6.1, ncol=2)
 axB.grid(alpha=0.2, ls=":")
 
 # Panel C: RNA-Free Archival Methylation Proof & Independent Frozen Validation
@@ -582,13 +589,13 @@ axC.text(0.035, 0.968,
          f"Zero bulk RNA (violins: 6 DNAm + 3 proteins, diagnostic TCGA):\n"
          f"- Frozen TCGA 6-DNAm (n = {ext_ts['n']}): 5-yr RMST {ts_ph['rmst_60m']['diff']:.1f} mo (P = {ts_ph['rmst_60m']['p']:.3f}); med 55.6 vs. 174.8 mo\n"
          f"- 4-cov MV HR = {ext_ts['hr']:.2f} (LRT P = {ext_ts['lrt_p']:.1e}, Wald P = {ext_ts['wald_p']:.1e}; MV PH P = {ext_ts['ph_dnam6_p']:.3f}, unadj PH P = {ext_ts_un['ph_p']:.2f})\n"
-         f"- Beats 500 random 6-DNAm nulls; unselected FFPE GSE175699 ICI null (AUC 0.50-0.57)",
+         f"- Beats 500 random 6-DNAm nulls; unselected FFPE GSE175699 ICI null (AUROC 0.50-0.57)",
          transform=axC.transAxes, va="top", ha="left", fontsize=5.35, color="#1B2631",
          bbox=dict(boxstyle="round,pad=0.20", fc="white", ec=COL_MITC, alpha=0.95, lw=0.9))
 axC.set_xticks(range(4)); axC.set_xticklabels(q_lbl, fontsize=8.2, fontweight="bold")
 axC.set_ylim(-2.6, 4.85)
 axC.set_ylabel("RNA-free methylation + protein score (SD)")
-axC.set_title("C. RNA-Free Archival Methylation Proof & Frozen Validation", loc="left", pad=6)
+axC.set_title("C. RNA-Free Methylation + Protein Score & Frozen Validation", loc="left", pad=6)
 axC.grid(axis="y", alpha=0.22, ls=":")
 
 # Panel D: Statistical Attenuation of Cytolytic Loss and Excess Mortality
@@ -710,9 +717,9 @@ m_os154 = clean_pfs["os_tcell_high_benchmarks"]["all_n154"]
 loco_can = w4_02["upgrade2_loco_cv_canonical_reconciliation"]
 loco_tp_os  = loco_can["Tcell_Infiltrated_n154"]["OS"]["models"]["TwoAxis_Full20_Only"]["unpenalized"]
 loco_all_os = loco_can["All_N304"]["OS"]["models"]["TwoAxis_Full20_Only"]["unpenalized"]
-sim_all_os  = rec_f20["simultaneous_plus_clinical"]["TwoAxis_Full20"]["All"]["OS"]
+sim_th_os   = rec_f20["simultaneous_plus_clinical"]["TwoAxis_Full20"]["Tcell_pos"]["OS"]
 sim_th_pfs  = clean_pfs["clean_pfs_tcell_high_n78"]["cox_4std_clin_adj"]
-b2_adj_os   = dr_sens["block2_tide_bagaev_mfp"]["ALL_N305"]["multivariable_adjusted"]["adj_TIDE_Dys_and_MFP"]["OS"]
+b2_adj_os   = dr_sens["block2_tide_bagaev_mfp"]["TCELL_HIGH"]["multivariable_adjusted"]["adj_TIDE_Dys_and_MFP"]["OS"]
 b2_adj_pfs  = clean_pfs["clean_pfs_tcell_high_n78"]["cox_tide_mfp_adj"]
 
 bench_rows = [
@@ -758,14 +765,14 @@ axB.legend(handles=leg_b, loc="lower right", bbox_to_anchor=(0.985, 0.018), fram
 axB.text(0.908, 5.55,
          f"5-trial OS out-of-cohort LOCO-CV:\n"
          f"All (N=304) C = {loco_all_os['oof_C_index_strat']:.2f}; T-cell-rich C = {loco_tp_os['oof_C_index_strat']:.2f}\n"
-         f"Adj. PD-L1, TMB, GEP, CD8 & stage:\n"
-         f"OS HR = {sim_all_os['aHR']:.2f} (P={sim_all_os['LRT_P']:.1e}); PFS HR = {sim_th_pfs['hr']:.2f} (P={sim_th_pfs['lrt_p']:.1e})\n"
-         f"Adj. TIDE + MFP: OS HR = {b2_adj_os['twoaxis_hr']:.2f}; PFS HR = {b2_adj_pfs['hr']:.2f}",
-         ha="right", va="top", fontsize=5.35, fontweight="bold", color=COL_MITC,
+         f"T-cell-rich adj. PD-L1, TMB, GEP, CD8 & clin:\n"
+         f"OS HR = {sim_th_os['aHR']:.2f} (P={sim_th_os['LRT_P']:.3f}); PFS HR = {sim_th_pfs['hr']:.2f} (P={sim_th_pfs['lrt_p']:.4f})\n"
+         f"T-cell-rich adj. TIDE + MFP: OS HR = {b2_adj_os['twoaxis_hr']:.2f}; PFS HR = {b2_adj_pfs['hr']:.2f}",
+         ha="right", va="top", fontsize=5.20, fontweight="bold", color=COL_MITC,
          bbox=dict(boxstyle="round,pad=0.18", fc="#FBF5F4", ec=COL_MITC, lw=0.8), zorder=5)
 axB.grid(axis="x", alpha=0.22, ls=":")
 
-# Panel C1 & C2: Twin Stacked T-Cell-Rich Kaplan-Meier Clean 2-Trial PFS (n=78) & 5-Trial OS (n=154)
+# Panel C1 & C2: Twin Stacked T-Cell-Rich Kaplan-Meier Audited 2-Trial PFS (n=78) & 5-Trial OS (n=154)
 km_p_clean = clean_pfs["clean_pfs_tcell_high_n78"]["km_twoaxis"]
 rna6_pfs_clean = clean_pfs["clean_pfs_tcell_high_n78"]["rna6_cd8adj"]
 km_os  = ext_w3["part2A_full_transcriptome_5cohort_ici"]["km_stratification"]["tcell_OS_Full20"]
@@ -784,14 +791,14 @@ t_lo, s_lo, df_lo = compute_km_curve(tp_os[tp_os["HI"] == 0],   "OS_MONTHS",  "O
 t_ho, s_ho, df_ho = compute_km_curve(tp_os[tp_os["HI"] == 1],   "OS_MONTHS",  "OS_EVENT")
 
 ic_tps = [0, 6, 12, 24, 36]
-# C1: Clean 2-Trial PFS (Liu + VanAllen, n = 78)
+# C1: Audited 2-Trial PFS (Liu + VanAllen, n = 78)
 axC1.step(t_lp, s_lp * 100, where="post", color=COL_HOT, lw=2.1,
           label=f"Two-Axis Low (n={km_p_clean['n_low']}, med {km_p_clean['median_low']:.1f} mo)")
 axC1.step(t_hp, s_hp * 100, where="post", color=COL_MITC, lw=2.1,
           label=f"Two-Axis High (n={km_p_clean['n_high']}, med {km_p_clean['median_high']:.1f} mo)")
 axC1.set_xlim(0, 48); axC1.set_ylim(0, 105); axC1.set_xticks(ic_tps + [48])
 axC1.set_ylabel("Progression-free (%)")
-axC1.set_title("C. T-Cell-Rich ICI Survival (Clean PFS n = 78, OS n = 154)", loc="left", pad=8)
+axC1.set_title("C. T-Cell-Rich ICI Survival (2-Trial PFS n = 78, OS n = 154)", loc="left", pad=8)
 axC1.text(46.8, 95,
           f"{km_p_clean['fold_ratio']:.1f}-fold shorter progression-free survival\n"
           f"({km_p_clean['median_high']:.1f} vs. {km_p_clean['median_low']:.1f} mo, P = {km_p_clean['logrank_p']:.4f}; Liu+VanAllen)",
@@ -815,7 +822,7 @@ axC2.set_xlabel("Time from checkpoint blockade start (months)")
 axC2.set_ylabel("Overall survival (%)")
 axC2.text(46.8, 95,
           f"Shorter overall survival (24.3 mo vs. NR, P = {km_os['logrank_p']:.4f})\n"
-          f"Matched 6-gene RNA CD8-adj. PFS HR = {rna6_pfs_clean['hr']:.2f} (P = {rna6_pfs_clean['p']:.1e})",
+          f"Matched 6-gene RNA CD8-adj. PFS HR = {rna6_pfs_clean['hr']:.2f} (Wald P = {rna6_pfs_clean['p']:.1e})",
           ha="right", va="top", fontsize=6.4, fontweight="bold", color=COL_BLUE,
           bbox=dict(boxstyle="round,pad=0.20", fc="white", ec=COL_BLUE, alpha=0.94, lw=0.8))
 axC2.legend(loc="lower left", frameon=True, facecolor="white", edgecolor="#D5D8DC", fontsize=6.5)

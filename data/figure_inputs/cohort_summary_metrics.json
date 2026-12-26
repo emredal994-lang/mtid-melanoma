@@ -3777,5 +3777,6 @@
         }
       }
     }
-  }
+  },
+  "_audit_pfs_quarantine_notice": "Legacy 3-trial PFS blocks (N=229 / n=115) in this historical archive included Gide_2019 proxy events (derived from OS/non-progression proxies rather than adjudicated progression dates) and are EXCLUDED from the manuscript. Authoritative clean 2-trial PFS (Liu_2019 + VanAllen_2015, N=156 / n=78) resides in data/figure_inputs/clean_pfs_and_revision_audit.json and data/ici_clean_pfs_and_lineage_audit.csv."
 }

@@ -78,7 +78,7 @@ gs_bot = gridspec.GridSpec(
 )
 
 fig.suptitle(
-    "Tumor-Autonomous Dual Cytolytic Shield in MITC Melanoma",
+    "Tumor-Intrinsic Dual Cytolytic Shield in MITC Melanoma",
     fontsize=13.5, fontweight="bold", x=0.045, ha="left", y=0.968, color="#111111"
 )
 
@@ -89,7 +89,7 @@ axA = fig.add_subplot(gs_top[0, 0])
 axA.set_xlim(0, 10)
 axA.set_ylim(0, 10)
 axA.axis("off")
-axA.set_title("A. Two-Layer Tumor-Autonomous Cytolytic Shield", loc="left", pad=8, fontsize=9.8)
+axA.set_title("A. Two-Layer Tumor-Intrinsic Cytolytic Shield", loc="left", pad=8, fontsize=9.8)
 
 # CTL container
 ctl_box = FancyBboxPatch((0.15, 7.15), 9.7, 2.65, boxstyle="round,pad=0.16,rounding_size=0.32",
@@ -207,7 +207,7 @@ xx = np.linspace(x_all.min() - 0.1, x_all.max() + 0.1, 100)
 axB.plot(xx, slope * xx + intercept, color="#222222", lw=1.3, ls="--", zorder=5)
 axB.axhline(0, color="#CCCCCC", lw=0.7, ls=":")
 axB.axvline(0, color="#CCCCCC", lw=0.7, ls=":")
-axB.text(0.04, 0.96, "TCGA melanoma (n = 237):\nr = 0.765 (P < 1e-45)\nPurity-adjusted r = 0.762",
+axB.text(0.04, 0.96, "TCGA melanoma (n = 237):\nr = 0.765 (P < 1e-45)\nPurity+leuk.-adj. r = 0.762",
          transform=axB.transAxes, ha="left", va="top", fontsize=7.1,
          bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#CCCCCC", alpha=0.92))
 axB.set_xlabel("Layer 1: Antigen & chromatin silencing (z-score)")
@@ -260,9 +260,9 @@ ymin = min(np.percentile(naive_v, 0.5), np.percentile(post_v, 0.5))
 axC.set_xlim(-0.58, 1.58)
 axC.set_ylim(ymin - 0.65, ymax + 1.90)
 axC.plot([0, 0, 1, 1], [ymax + 0.35, ymax + 0.55, ymax + 0.55, ymax + 0.35], color="#222222", lw=1.0)
-axC.text(0.5, ymax + 0.65, "Post-ICI vs. Naive cells: MW P = 1.95e-64 (Welch P = 3.9e-69)\nTumors (>=10 cells, n=20): AUROC 0.792 (P=0.031; all 23: P=0.077)",
-         ha="center", va="bottom", fontsize=5.85, fontweight="bold", color="#111111")
-axC.text(0.03, 0.03, "Pure cancer cells (zero immune RNA)\nLayer 1 vs. Layer 2 within cells:\nr = 0.294 (P = 1.81e-41; 13g DD r = 0.211)",
+axC.text(0.5, ymax + 0.65, "Post-ICI vs. Naive (Dual_Polar): MW P = 1.95e-64 (Welch P = 3.9e-69)\nTumors (>=10 cells, n=20): AUROC 0.792 (P=0.031; all 23: P=0.077; std. Pol_17g P=0.032)",
+         ha="center", va="bottom", fontsize=5.45, fontweight="bold", color="#111111")
+axC.text(0.03, 0.03, "Pure cancer cells (zero immune RNA)\nLayer 1 vs. Layer 2 within cells:\nr = 0.294 (P = 1.81e-41; 13g DD r = 0.223)",
          transform=axC.transAxes, ha="left", va="bottom", fontsize=6.4,
          bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#CCCCCC", alpha=0.93))
 axC.spines["top"].set_visible(False)
@@ -303,7 +303,7 @@ col_labels = [
     "TCGA\nMITC vs\nCold",
     "Spatial\n12 Slides\nMITC",
     "Single-Cell\nPost-ICI\nSelection",
-    "On-Therapy\nEscape\n(AUROC)"
+    "On-Treatment\nEscape\n(AUROC)"
 ]
 axD.set_xticks(range(5))
 axD.set_xticklabels(col_labels, fontsize=7.0)
@@ -333,7 +333,7 @@ for y0, y1, lab, col in [
     axD.text(-0.225, 0.5 * (y0 + y1), lab, ha="right", va="center", rotation=90,
              fontsize=6.9, fontweight="bold", color=col, transform=ytrans, clip_on=False)
 
-axD.set_title("D. 17-Gene Cross-Modal Biological Atlas", loc="left", pad=28)
+axD.set_title("D. 17-Gene Multi-Omic & Spatial Profile", loc="left", pad=28)
 cbar = fig.colorbar(im, ax=axD, orientation="horizontal", fraction=0.044, pad=0.055, aspect=30)
 cbar.set_ticks([-4, -2, 0, 2, 4])
 cbar.set_ticklabels(["Strong\nDepletion", "-2", "0 / 0.50", "+2", "Strong\nEnrichment"])
@@ -372,7 +372,7 @@ y_bot = min(np.min(v) for v in data_q)
 axE.set_ylim(y_bot - 2.05, y_top + 1.85)
 
 axE.plot([2, 2, 3, 3], [y_top + 0.12, y_top + 0.28, y_top + 0.28, y_top + 0.12], color="#222222", lw=0.95)
-axE.text(2.5, y_top + 0.34, "P = 0.0004", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
+axE.text(2.5, y_top + 0.34, "adj. P = 0.0004", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
 axE.plot([0, 0, 3, 3], [y_top + 0.80, y_top + 0.96, y_top + 0.96, y_top + 0.80], color="#222222", lw=0.95)
 axE.text(1.5, y_top + 1.04, "AUROC = 0.920, P < 0.0001", ha="center", va="bottom", fontsize=7.1, fontweight="bold", color=C_MITC)
 
@@ -388,7 +388,7 @@ axE.spines["top"].set_visible(False)
 axE.spines["right"].set_visible(False)
 
 # =============================================================================
-# PANEL F (Bottom-Right): Immunotherapy Resistance & On-Therapy Escape
+# PANEL F (Bottom-Right): Immunotherapy Resistance & On-Treatment Escape
 # =============================================================================
 gsF = gridspec.GridSpecFromSubplotSpec(2, 1, subplot_spec=gs_bot[0, 2], height_ratios=[1.05, 1.0], hspace=0.68)
 
@@ -409,7 +409,7 @@ axF1.set_xlim(0.45, 0.765)
 axF1.set_yticks(ypos)
 axF1.set_yticklabels([m[0] for m in models], fontsize=7.1)
 axF1.set_xlabel("Unadjusted RECIST resistance (AUROC, T-cell-rich, n = 152)")
-axF1.set_title("F. Immunotherapy Resistance & On-Therapy Escape", loc="left", pad=10)
+axF1.set_title("F. Immunotherapy Resistance & On-Treatment Escape", loc="left", pad=10)
 for bar, m in zip(bars, models):
     axF1.text(bar.get_width() + 0.005, bar.get_y() + bar.get_height() / 2,
               f"{m[1]:.3f} ({m[2]})", va="center", ha="left", fontsize=6.8,
@@ -446,7 +446,7 @@ axF2.set_xticklabels([
     f"Non-Responders\n(n = {len(d_nr)}, med = {np.median(d_nr):+.2f})"
 ], fontsize=7.3)
 axF2.set_xlabel("Riaz paired biopsies (n = 42)", fontsize=7.0, labelpad=3)
-axF2.set_ylabel("On-Therapy Shift\nLayer 1 Silencing (z)")
+axF2.set_ylabel("On-Treatment Shift\nLayer 1 Silencing (z)")
 ymax2 = max(np.max(d_r), np.max(d_nr))
 ymin2 = min(np.min(d_r), np.min(d_nr))
 axF2.set_xlim(-0.58, 1.58)

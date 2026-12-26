@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Clean Two-Trial PFS (Excluding Upstream-Corrupted Gide_2019 PFS) &
+Audited Two-Trial PFS (Excluding Upstream-Corrupted Gide_2019 PFS) &
 True 3-Stratum Melanoma Lineage Audit for the MITC Cutaneous Melanoma Manuscript.
 
 Outputs:
@@ -468,7 +468,7 @@ def main():
     print("\nTCELL_HIGH == 1:")
     print(pd.crosstab(ici.loc[ici["TCELL_HIGH"] == 1, "COHORT_STD"], ici.loc[ici["TCELL_HIGH"] == 1, "LINEAGE_3STRAT"], margins=True))
 
-    # Clean two-trial PFS dataset: strictly Liu_2019 + VanAllen_2015 (Gide_2019 PFS excluded!)
+    # Audited two-trial PFS dataset: strictly Liu_2019 + VanAllen_2015 (Gide_2019 PFS excluded!)
     pfs_clean = ici[ici["COHORT_STD"].isin(["Liu_2019", "VanAllen_2015"])].dropna(subset=["PFS_MONTHS", "PFS_EVENT"]).copy()
     pfs_th = pfs_clean[pfs_clean["TCELL_HIGH"] == 1].copy()
     os_all = ici.dropna(subset=["OS_MONTHS", "OS_EVENT"]).copy()
@@ -477,7 +477,7 @@ def main():
 
     out = {"metadata": {"pfs_clean_cohorts": ["Liu_2019", "VanAllen_2015"], "excluded_pfs_cohort": "Gide_2019 (upstream cBioPortal PFS_STATUS == 1 - DCB)"}}
 
-    # 1. Clean PFS KM & Cox (All n=156 & TCELL_HIGH n=78)
+    # 1. Audited PFS KM & Cox (All n=156 & TCELL_HIGH n=78)
     out["clean_pfs_all_n156"] = {
         "km_twoaxis": km_high_low(pfs_clean, "TwoAxis_Full20_cz", "PFS_MONTHS", "PFS_EVENT"),
         "cox_unadj": fit_strat_cox(pfs_clean, ["TwoAxis_Full20_cz"], "PFS_MONTHS", "PFS_EVENT"),
@@ -490,7 +490,7 @@ def main():
         "mufa_noscd5_unadj": fit_strat_cox(pfs_clean, ["MUFA_PUFA_noSCD5_z"], "PFS_MONTHS", "PFS_EVENT"),
     }
 
-    # Per-trial clean PFS CD8-adjusted HRs (Liu_2019 & VanAllen_2015)
+    # Per-trial audited PFS CD8-adjusted HRs (Liu_2019 & VanAllen_2015)
     out["clean_pfs_per_trial"] = {
         coh: fit_strat_cox(pfs_clean[pfs_clean["COHORT_STD"] == coh], ["TwoAxis_Full20_cz", "z_CD8_CD3"], "PFS_MONTHS", "PFS_EVENT")
         for coh in ["Liu_2019", "VanAllen_2015"]
@@ -577,7 +577,7 @@ def main():
             entry.update({"hr": 1.0, "ci_lo": 1.0, "ci_hi": 1.0, "p": np.nan})
         f2x2[st_lbl] = entry
 
-    # Regimen interaction inside TCELL_HIGH clean PFS (Liu anti-PD-1 n=58 vs VanAllen anti-CTLA-4 n=20)
+    # Regimen interaction inside TCELL_HIGH audited PFS (Liu anti-PD-1 n=58 vs VanAllen anti-CTLA-4 n=20)
     reg_df = pfs_th.copy()
     reg_df["is_ctla4"] = (reg_df["COHORT_STD"] == "VanAllen_2015").astype(float)
     reg_df["inter"] = reg_df["TwoAxis_Full20_cz"] * reg_df["is_ctla4"]
@@ -638,7 +638,7 @@ def main():
     (DATA / "figure_inputs/clean_pfs_and_revision_audit.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
 
     # Print full concise summary to stdout for epistemic grounding
-    print("\n=== CLEAN TWO-TRIAL PFS (Liu + VanAllen, Gide PFS excluded) ===")
+    print("\n=== AUDITED TWO-TRIAL PFS (Liu + VanAllen, Gide PFS excluded) ===")
     km_all = out["clean_pfs_all_n156"]["km_twoaxis"]
     km_th = out["clean_pfs_tcell_high_n78"]["km_twoaxis"]
     print(f"All n={km_all['n']} ({km_all['events']} ev): Med PFS High={km_all['median_high']:.2f} vs Low={km_all['median_low']:.2f} mo (fold={km_all['fold_ratio']:.2f}, logrank P={km_all['logrank_p']:.4g})")
@@ -655,14 +655,14 @@ def main():
     print(f"  TH 4std+Clin (n={out['clean_pfs_tcell_high_n78']['cox_4std_clin_adj']['n']}) HR={out['clean_pfs_tcell_high_n78']['cox_4std_clin_adj']['hr']:.3f}, P={out['clean_pfs_tcell_high_n78']['cox_4std_clin_adj']['p']:.4g}, LRT P={out['clean_pfs_tcell_high_n78']['cox_4std_clin_adj'].get('lrt_p', np.nan):.4g}")
     print(f"  TH MUFA_noSCD5 HR={out['clean_pfs_tcell_high_n78']['mufa_noscd5_unadj']['hr']:.3f}, P={out['clean_pfs_tcell_high_n78']['mufa_noscd5_unadj']['p']:.4g}")
 
-    print("\n=== MATCHED DENOMINATOR C-INDEX (TCELL_HIGH Clean PFS n=78 | OS All n=154 | OS Matched TMB n=115) ===")
+    print("\n=== MATCHED DENOMINATOR C-INDEX (TCELL_HIGH Audited PFS n=78 | OS All n=154 | OS Matched TMB n=115) ===")
     for m in markers:
         p78 = th_pfs_bench[m]
         o154 = th_os_bench_154[m]
         o115 = th_os_bench_115[m]
         print(f"  {m:22s} | PFS(n={p78['n']:2d}) C={p78['strat_C']:.3f} (HR={p78['hr']:.2f}, P={p78['p']:.3g}) | OS154(n={o154['n']:3d}) C={o154['strat_C']:.3f} | OS115(n={o115['n']:3d}) C={o115['strat_C']:.3f}")
 
-    print("\n=== REGIMEN & 2x2 FACTORIAL CLEAN PFS (Liu anti-PD-1 vs VanAllen anti-CTLA-4) ===")
+    print("\n=== REGIMEN & 2x2 FACTORIAL AUDITED PFS (Liu anti-PD-1 vs VanAllen anti-CTLA-4) ===")
     r = out["clean_pfs_regimen"]
     print(f"  Liu Mono All (n=116) CD8-adj HR={r['liu_mono_all_n116_cd8adj']['hr']:.3f} ({r['liu_mono_all_n116_cd8adj']['ci_lo']:.2f}-{r['liu_mono_all_n116_cd8adj']['ci_hi']:.2f}), P={r['liu_mono_all_n116_cd8adj']['p']:.4g}")
     print(f"  Liu Mono TH (n=58) HR={r['liu_mono_th_n58_unadj']['hr']:.3f} ({r['liu_mono_th_n58_unadj']['ci_lo']:.2f}-{r['liu_mono_th_n58_unadj']['ci_hi']:.2f}), P={r['liu_mono_th_n58_unadj']['p']:.4g}")

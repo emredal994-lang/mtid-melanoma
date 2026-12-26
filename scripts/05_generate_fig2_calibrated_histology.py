@@ -484,7 +484,7 @@ def main() -> None:
 
     fig = plt.figure(figsize=(16.0, 17.5), dpi=220, facecolor="white")
     fig.suptitle(
-        "Representative Melanoma H&E Across MTID Quadrants",
+        "Representative Melanoma H&E Across Immune Quadrants",
         fontsize=13.5,
         fontweight="bold",
         y=0.986,
@@ -510,7 +510,7 @@ def main() -> None:
     last_sc = None
 
     col_headers = [
-        "Quadrant & Multi-Modal Audit",
+        "Immune State & Clinical Summary",
         "H&E Whole-Slide Overview (K=32 Tiles)",
         "~20x Field 1 (100 µm bar)",
         "~20x Field 2 (100 µm bar)",
@@ -630,7 +630,7 @@ def main() -> None:
 
     cax = fig.add_axes([0.28, 0.035, 0.44, 0.013])
     cb = fig.colorbar(last_sc, cax=cax, orientation="horizontal")
-    cb.set_label("Per-Tile Frozen CONCH TIL Logit Margin (Negative = Immune Desert, Positive = Dense TIL)", fontsize=8.8, fontweight="bold", labelpad=5)
+    cb.set_label("Per-Tile Fixed-Weight CONCH Lymphocyte Score (Negative = Low TIL, Positive = Dense TIL)", fontsize=8.8, fontweight="bold", labelpad=5)
     cb.ax.tick_params(labelsize=8.2)
 
     out_png = ASSETS / "fig2_representative_conch_histology.png"

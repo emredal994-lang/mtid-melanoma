@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "script": "<raw_cache>",
+    "script": "/home/sandbox/workspace/scratch/44f7b4b3-42b5-42b5-aa8f-85e0771e7578/wave4_upgrades/04_axis2_ferroptosis_wtap_factorial.py",
     "runtime_sec": 79.79,
     "dx_axis_reproducibility": {
       "r_Axis1": 0.9970038628690617,
@@ -284,11 +284,11 @@
       }
     ],
     "csv_deliverables": [
-      "<raw_cache>",
-      "<raw_cache>",
-      "<raw_cache>",
-      "<raw_cache>",
-      "<raw_cache>"
+      "/home/sandbox/workspace/scratch/44f7b4b3-42b5-42b5-aa8f-85e0771e7578/wave4_upgrades/04_table1_mufa_pufa_ferroptosis_contrasts.csv",
+      "/home/sandbox/workspace/scratch/44f7b4b3-42b5-42b5-aa8f-85e0771e7578/wave4_upgrades/04_table2_rppa_ferroptosis_antioxidant_correlations.csv",
+      "/home/sandbox/workspace/scratch/44f7b4b3-42b5-42b5-aa8f-85e0771e7578/wave4_upgrades/04_table3_wtap_cd73_paradox_resolution.csv",
+      "/home/sandbox/workspace/scratch/44f7b4b3-42b5-42b5-aa8f-85e0771e7578/wave4_upgrades/04_table4_axis2_mal4_vs_ctl_resistance.csv",
+      "/home/sandbox/workspace/scratch/44f7b4b3-42b5-42b5-aa8f-85e0771e7578/wave4_upgrades/04_table5_factorial_2x2_axis1_axis2_survival.csv"
     ]
   },
   "synthesis1_mufa_pufa_ferroptosis": {

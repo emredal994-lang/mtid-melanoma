@@ -195,7 +195,7 @@ def extract_qc_tiles_remote(
     file_id: str,
     file_size_bytes: int,
     session: requests.Session,
-    k_tiles: int = 64,
+    k_tiles: int = 32,
     max_candidates: int = 192,
 ) -> Tuple[List[Image.Image], np.ndarray, Dict]:
     url = f"https://api.gdc.cancer.gov/data/{file_id}"
